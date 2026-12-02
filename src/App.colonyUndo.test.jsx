@@ -1,7 +1,7 @@
 import { act, configure, fireEvent, render, screen, within } from '@testing-library/react'
 import { vi } from 'vitest'
 import App from './App'
-import { UNDO_WINDOW_MS } from './hooks/useColonyRemoval'
+import { UNDO_WINDOW_MS } from './hooks/useColonyDataSession'
 
 configure({ asyncUtilTimeout: 5000 })
 
@@ -105,5 +105,27 @@ describe('Colony deletion undo (#193)', () => {
     expect(JSON.parse(localStorage.getItem('apiario-profile')).colonies.map((colony) => colony.id)).toEqual(['b'])
     const text = await created[0].text()
     expect(text).not.toContain('"Apple"')
+  })
+
+  it('a Backup restore commits an open deletion first, so the restored Colony with the same id survives', async () => {
+    await openColonies()
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    removeColony('Apple')
+    fireEvent.click(screen.getByRole('button', { name: 'Profile' }))
+    fireEvent.click(screen.getByRole('button', { name: /Data & backup/ }))
+    const input = screen.getByRole('button', { name: 'Import from file' }).parentElement.querySelector('input[type=file]')
+    const file = new File([JSON.stringify({
+      format: 'apiario-backup', schemaVersion: 2,
+      data: {
+        profile: { ...PROFILE, colonies: [{ id: 'a', name: 'Apple restored' }] },
+        inspections: [{ id: 'r1', colonyId: 'a', date: '2026-04-13', queenStatus: 'seen' }],
+        log: [],
+      },
+    })], 'backup.json', { type: 'application/json' })
+    await act(async () => { fireEvent.change(input, { target: { files: [file] } }) })
+    await act(async () => { await file.text() })
+    act(() => vi.advanceTimersByTime(UNDO_WINDOW_MS * 2))
+    expect(JSON.parse(localStorage.getItem('apiario-profile')).colonies).toEqual([{ id: 'a', name: 'Apple restored' }])
+    expect(JSON.parse(localStorage.getItem('apiario-inspections')).records.map((record) => record.id)).toEqual(['r1'])
   })
 })

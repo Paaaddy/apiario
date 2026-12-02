@@ -2,6 +2,7 @@ import { createElement } from 'react'
 import { renderHook, act } from '@testing-library/react'
 import { vi, beforeEach, afterEach } from 'vitest'
 import { LanguageProvider } from '../context/LanguageContext'
+import { ColonyDataProvider } from '../context/ColonyDataContext'
 import { useLanguage } from './useLanguage'
 import { useBackupRestoreController } from './useBackupRestoreController'
 import { cancelPendingReload, getReloadStatus, protectReload, requestAppReload } from '../pwa/reloadSafety'
@@ -28,7 +29,7 @@ function validPayload() {
 }
 
 function wrapper({ children }) {
-  return createElement(LanguageProvider, null, children)
+  return createElement(LanguageProvider, null, createElement(ColonyDataProvider, null, children))
 }
 
 function useController(reload) {

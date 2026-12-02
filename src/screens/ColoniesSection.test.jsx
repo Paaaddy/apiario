@@ -4,9 +4,8 @@ import userEvent from '@testing-library/user-event'
 import { LanguageProvider } from '../context/LanguageContext'
 import ColoniesSection from './ColoniesSection'
 import { buildColonyRecord, buildColonyRecords } from '../utils/inspectionHistory'
-import { useProfile } from '../hooks/useProfile'
-import { useInspections } from '../hooks/useInspections'
-import { useColonyRemoval } from '../hooks/useColonyRemoval'
+import { ColonyDataProvider } from '../context/ColonyDataContext'
+import { useColonyData } from '../hooks/useColonyData'
 
 beforeEach(() => {
   localStorage.setItem('apiario-locale', 'en')
@@ -165,17 +164,12 @@ describe('ColoniesSection', () => {
   })
 
   describe('delete with real storage', () => {
-    function Harness() {
-      const profile = useProfile()
-      const inspections = useInspections()
-      const removal = useColonyRemoval(profile.removeColony, inspections.removeInspectionsByColonyId, { colonies: profile.profile.colonies })
-      const hidden = removal.undoable?.colonyId
-      const records = buildColonyRecords(
-        profile.profile.colonies.filter((colony) => colony.id !== hidden),
-        inspections.inspections.filter((inspection) => inspection.colonyId !== hidden)
-      )
+    function Records() {
+      const { profile, inspections, removal } = useColonyData()
+      const records = buildColonyRecords(profile.colonies, inspections)
       return <ColoniesSection colonyRecords={records} onRemove={removal.remove} onSelectColony={() => {}} />
     }
+    const Harness = () => <ColonyDataProvider><Records /></ColonyDataProvider>
     const seed = () => {
       localStorage.setItem('apiario-profile', JSON.stringify({
         schemaVersion: 3,
