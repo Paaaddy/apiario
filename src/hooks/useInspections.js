@@ -14,7 +14,6 @@ export function useInspections() {
         id: crypto.randomUUID(),
         ...data,
         schemaVersion: INSPECTION_SCHEMA_VERSION,
-        schemaVersion: INSPECTION_SCHEMA_VERSION,
         createdAt: new Date().toISOString(),
       })
     )
