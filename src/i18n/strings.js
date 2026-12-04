@@ -344,6 +344,13 @@ export const strings = {
   insp_unknown:        { de: 'Unbekanntes Kontrolldatum',          en: 'Unknown inspection date'  },
   insp_history:        { de: 'Kontrollverlauf',                    en: 'Inspection history'       },
   insp_no_history:     { de: 'Noch keine Kontrollen für dieses Volk.', en: 'No inspections for this colony yet.' },
+  // Varroa traffic light: the level label and the seasonal threshold it is judged against
+  varroa_level_high:       { de: 'Hoch',                  en: 'High'                  },
+  varroa_level_watch:      { de: 'Beobachten',            en: 'Watch'                 },
+  varroa_level_ok:         { de: 'Im Rahmen',             en: 'In range'              },
+  varroa_threshold_hint:   { de: 'Hoch ab {n} pro 100 Bienen · {season}', en: 'High from {n} per 100 bees · {season}' },
+  varroa_season_main:      { de: 'Hauptsaison Mai–Okt.',  en: 'main season May–Oct'   },
+  varroa_season_preseason: { de: 'Vorsaison Nov.–Apr.',   en: 'pre-season Nov–Apr'    },
 
   // Colony detail
   colony_total_harvest:      { de: 'Honigernte gesamt',            en: 'Total harvest'            },

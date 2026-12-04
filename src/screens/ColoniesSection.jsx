@@ -4,6 +4,8 @@ import { strings as s } from '../i18n/strings'
 import InspectionForm from '../components/InspectionForm'
 import { useDraftProtection } from '../hooks/useDraftProtection'
 import { colonyDeleteConfirmText, lastInspectedLabel } from '../utils/inspectionHistory'
+import { latestVarroaMeasurement } from '../utils/varroaStatus'
+import VarroaBadge from '../components/VarroaBadge'
 
 export default function ColoniesSection({
   colonyRecords = [],
@@ -88,6 +90,7 @@ export default function ColoniesSection({
       <ul className="flex flex-col gap-2 mb-3">
         {colonyRecords.map((record) => {
           const colony = record.colony
+          const varroaMeasurement = latestVarroaMeasurement(record.history)
           return editingId === colony.id ? (
             <li
               key={colony.id}
@@ -148,6 +151,12 @@ export default function ColoniesSection({
                   <p className="mt-1 text-xs text-brown-mid/60">
                     {t(s.insp_last_inspected)}: {lastInspectedLabel(record.lastInspected, t, s)}
                   </p>
+                  {varroaMeasurement && (
+                    <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-brown-mid">
+                      <span>{t(s.insp_varroa_label)}: {varroaMeasurement.varroa} · {varroaMeasurement.date}</span>
+                      <VarroaBadge value={varroaMeasurement.varroa} date={varroaMeasurement.date} />
+                    </p>
+                  )}
                   {colony.createdAt && (
                     <p className="mt-0.5 text-xs text-brown-mid/40">
                       {t(s.colonies_created_on)} {colony.createdAt}
