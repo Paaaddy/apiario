@@ -122,4 +122,17 @@ describe('MyHiveScreen', () => {
     await user.click(screen.getByRole('button', { name: /inspections/i }))
     expect(screen.getByText(/no inspections yet/i)).toBeInTheDocument()
   })
+
+  it('opens the treatment register from the inspections tab and returns to it', async () => {
+    const user = userEvent.setup()
+    const profileWithColony = { ...profile, colonies: [{ id: 'c1', name: 'Test hive', notes: '', createdAt: '2026-01-01' }] }
+    const inspections = [{ id: 'i1', colonyId: 'c1', date: '2026-07-10', treatment: 'varroa' }]
+    wrap(<MyHiveScreen profile={profileWithColony} onUpdate={() => {}} inspections={inspections} />)
+    await user.click(screen.getByRole('button', { name: /^inspections$/i }))
+    await user.click(screen.getByRole('button', { name: /treatment register/i }))
+    expect(screen.getByRole('list', { name: /treatment register/i })).toHaveTextContent('Test hive')
+    await user.click(screen.getByRole('button', { name: /back to inspections/i }))
+    expect(screen.getByText(/no inspections yet|Test hive/)).toBeInTheDocument()
+    expect(screen.queryByRole('list', { name: /treatment register/i })).not.toBeInTheDocument()
+  })
 })
