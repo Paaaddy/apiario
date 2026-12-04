@@ -431,6 +431,18 @@ export const strings = {
     de: 'Eine Kontrolle macht die Hinweise zu deinen Völkern genauer.',
     en: 'One inspection makes colony guidance more precise.',
   },
+  next_first_inspection_named_title: {
+    de: 'Erste Kontrolle für {name} erfassen',
+    en: 'Record the first inspection for {name}',
+  },
+  next_first_inspections_title: {
+    de: 'Erste Kontrollen erfassen',
+    en: 'Record first inspections',
+  },
+  next_first_inspections_reason: {
+    de: '{count} Völker sind noch nicht kontrolliert. Beginne mit {name}.',
+    en: '{count} colonies have no inspection yet. Start with {name}.',
+  },
   next_dated_inspection_title: {
     de: 'Datierte Kontrolle für {name} erfassen',
     en: 'Record a dated inspection for {name}',

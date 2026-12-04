@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { LanguageProvider } from '../context/LanguageContext'
+import { ColonyDataProvider } from '../context/ColonyDataContext'
 import { ThemeProvider } from '../context/ThemeContext'
 import MyHiveScreen from './MyHiveScreen'
 
@@ -9,7 +10,7 @@ beforeEach(() => { localStorage.setItem('apiario-locale', 'en') })
 afterEach(() => { localStorage.clear() })
 
 function wrap(ui) {
-  return render(<ThemeProvider><LanguageProvider>{ui}</LanguageProvider></ThemeProvider>)
+  return render(<ThemeProvider><LanguageProvider><ColonyDataProvider>{ui}</ColonyDataProvider></LanguageProvider></ThemeProvider>)
 }
 
 const profile = { hiveCount: 2, climateZone: 'central', experience: 1, onboardingDone: true }
