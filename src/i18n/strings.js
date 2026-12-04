@@ -314,6 +314,21 @@ export const strings = {
   colony_total_harvest:      { de: 'Honigernte gesamt',            en: 'Total harvest'            },
   colony_harvest_unit:       { de: 'kg',                           en: 'kg'                      },
   colony_inspections_count:  { de: 'Kontrollen',                   en: 'Inspections'              },
+  colony_share_status:       { de: 'Status teilen',                en: 'Share status'             },
+  share_status_copied:       { de: 'Kopiert — füge den Text in deinen Chat ein.', en: 'Copied — paste it into your chat.' },
+  share_status_unsupported:  { de: 'Teilen ist auf diesem Gerät nicht verfügbar. Markiere den Text unten und kopiere ihn von Hand.', en: 'Sharing is not available on this device. Select the text below and copy it by hand.' },
+  share_status_text_label:   { de: 'Statusbericht zum Kopieren',    en: 'Status report to copy'    },
+
+  // Colony status report (plain text for a mentor chat)
+  report_name_line:          { de: 'Volk „{name}“',                 en: 'Colony “{name}”'          },
+  report_last_inspection:    { de: 'Letzte Kontrolle',              en: 'Last inspection'          },
+  report_varroa_value:       { de: 'Varroa: {n} / 100 Bienen',      en: 'Varroa: {n} / 100 bees'   },
+  report_varroa_up:          { de: 'Varroa gestiegen',              en: 'Varroa up'                },
+  report_varroa_down:        { de: 'Varroa gesunken',               en: 'Varroa down'              },
+  report_varroa_same:        { de: 'Varroa unverändert',            en: 'Varroa unchanged'         },
+  report_varroa_before:      { de: '(vorher: {n})',                 en: '(before: {n})'            },
+  report_harvest_year:       { de: 'Honigernte {year}',             en: 'Honey harvest {year}'     },
+  report_footer:             { de: '— gesendet mit Apiario',        en: '— sent from Apiario'      },
 
   // Diagnose pre-fill
   diagnose_from_inspection: { de: 'Von letzter Kontrolle starten', en: 'Start from last inspection' },

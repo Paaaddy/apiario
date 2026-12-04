@@ -7,6 +7,10 @@ import InspectionCard from '../components/InspectionCard'
 import InspectionForm from '../components/InspectionForm'
 import SectionLabel from '../components/SectionLabel'
 import { colonyMetricSeries } from '../utils/inspectionHistory'
+import { buildColonyReport } from '../utils/colonyReport'
+import { shareOrCopy } from '../utils/share'
+
+const SHARE_FEEDBACK_ROWS_MAX = 14
 
 function buildSparklinePoints(values, w, h, pad) {
   const span = values.length === 1 ? 1 : values.length - 1
@@ -33,6 +37,30 @@ function Sparkline({ data, min, max, strokeColor }) {
   )
 }
 
+function ShareStatusFeedback({ feedback, colors, t }) {
+  const hasContent = feedback != null
+  return (
+    <div role="status" aria-live="polite" style={{ marginBottom: hasContent ? 16 : 0 }}>
+      {feedback?.status === 'copied' && (
+        <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: colors.done }}>{t(s.share_status_copied)}</p>
+      )}
+      {feedback?.status === 'unsupported' && (
+        <>
+          <p style={{ margin: '0 0 8px', fontSize: 13, color: colors.ink }}>{t(s.share_status_unsupported)}</p>
+          <textarea
+            readOnly
+            aria-label={t(s.share_status_text_label)}
+            value={feedback.report}
+            rows={Math.min(feedback.report.split('\n').length, SHARE_FEEDBACK_ROWS_MAX)}
+            onFocus={(event) => event.target.select()}
+            style={{ width: '100%', boxSizing: 'border-box', padding: 10, borderRadius: 10, border: `1px solid ${colors.border}`, background: colors.formInputBg, color: colors.ink, fontFamily: 'inherit', fontSize: 13, resize: 'vertical' }}
+          />
+        </>
+      )}
+    </div>
+  )
+}
+
 function SparklineCard({ label, data, min, max, strokeColor, lowerBetter, border, inkMid, mono }) {
   const { t } = useLanguage()
   return (
@@ -53,9 +81,10 @@ function SparklineCard({ label, data, min, max, strokeColor, lowerBetter, border
 }
 
 export default function ColonyDetail({ colonyRecord, colonies = [], onBack, onUpdateInspection, onDeleteInspection }) {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const { theme } = useTheme()
   const [editTarget, setEditTarget] = useState(null)
+  const [shareFeedback, setShareFeedback] = useState(null)
 
   const c = themeColors(theme)
   const bg = c.formBg
@@ -65,6 +94,20 @@ export default function ColonyDetail({ colonyRecord, colonies = [], onBack, onUp
 
   function handleSaveEdit(data) {
     return onUpdateInspection?.(editTarget.id, data)
+  }
+
+  const report = buildColonyReport(colonyRecord, { locale })
+  // Feedback is about the report it was produced for; once the record changes
+  // underneath it, the message is no longer accurate and is not shown.
+  const visibleFeedback = shareFeedback?.report === report ? shareFeedback : null
+
+  async function handleShareStatus() {
+    const result = await shareOrCopy({ text: report })
+    if (result.status === 'shared' || result.status === 'cancelled') {
+      setShareFeedback(null)
+      return
+    }
+    setShareFeedback({ status: result.status, report })
   }
 
   // Bounds, labels and points all come off the record: this screen renders a
@@ -79,9 +122,17 @@ export default function ColonyDetail({ colonyRecord, colonies = [], onBack, onUp
       <div style={{ padding: '16px', borderBottom: `1px solid ${border}`, display: 'flex', alignItems: 'center', gap: 12, background: bg, position: 'sticky', top: 0, zIndex: 1 }}>
         <button onClick={onBack} style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: inkMid, padding: 4 }}>←</button>
         <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, fontFamily: 'var(--theme-font-head)' }}>{displayColony.name}</h2>
+        <button
+          type="button"
+          onClick={handleShareStatus}
+          style={{ marginLeft: 'auto', minHeight: 44, background: c.addBtnBg, color: c.addBtnClr, border: 'none', borderRadius: 10, padding: '6px 12px', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
+        >
+          {t(s.colony_share_status)}
+        </button>
       </div>
 
       <div style={{ flex: 1, overflowY: 'auto', padding: '16px' }}>
+        <ShareStatusFeedback feedback={visibleFeedback} colors={{ ink, border, done: c.done, formInputBg: c.formInputBg }} t={t} />
         <div style={{ marginBottom: 24 }}>
           <div style={{ display: 'flex', gap: 12, marginBottom: 16 }}>
             <div style={{ flex: 1, padding: '12px', borderRadius: 14, border: `1px solid ${border}`, background: 'transparent' }}>

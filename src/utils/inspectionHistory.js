@@ -132,13 +132,13 @@ const METRIC_CONFIGS = [
   { key: 'honeyStores',  labelKey: 'insp_honeystores_label', min: 1, max: 5,  lowerBetter: false, stepKeys: ['insp_honeystores_empty', 'insp_honeystores_quarter', 'insp_honeystores_half', 'insp_honeystores_threequarters', 'insp_honeystores_full'], steps: ['insp_honeystores_empty', 'insp_honeystores_quarter', 'insp_honeystores_half', 'insp_honeystores_threequarters', 'insp_honeystores_full'] },
 ]
 
-function numericValue(value) {
+export function numericValue(value) {
   if (value == null || value === '') return null
   const number = Number(value)
   return Number.isFinite(number) ? number : null
 }
 
-function lastInspectedStatus(latestInspection, today) {
+export function lastInspectedStatus(latestInspection, today) {
   if (!latestInspection) return { kind: 'never' }
   const days = inspectionAgeDays(latestInspection.date, today)
   if (days == null) return { kind: 'unknown' }
