@@ -11,8 +11,8 @@ npm install
 npm run dev
 ```
 
-`npm install` also enables the [pre-commit hook](hooks/README.md), which runs lint,
-tests and the timezone regressions.
+`npm install` also enables the [pre-commit hook](hooks/README.md), which blocks
+commits on `master` and runs lint, tests and the timezone regressions.
 
 App runs at `http://localhost:5173`. Add `?debug` in dev mode to open the debug panel.
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env sh
-# Pre-commit hook: run linter and tests and block the commit on failure.
+# Pre-commit hook: block commits on master, then run linter and tests unless the
+# commit is Markdown-only or already passed 'npm run verify'.
 #
 # Shared across harnesses (Claude, Codex, Cursor, ...) via core.hooksPath.
 # POSIX-compatible shell; no extra dependencies required.
@@ -8,6 +9,24 @@ set -u
 
 # Git runs hooks from the repo's top-level directory; fall back to cwd.
 REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
+
+if [ "$(git symbolic-ref --quiet HEAD)" = "refs/heads/master" ]; then
+  echo "pre-commit: BLOCKING commit on master. Create a branch: git switch -c <name>"
+  exit 1
+fi
+
+# --no-renames lists both sides, so code renamed to Markdown still gets checked.
+STAGED=$(git diff --cached --name-only --no-renames)
+if [ -n "$STAGED" ] && ! printf '%s\n' "$STAGED" | grep -qv '\.md$'; then
+  echo "pre-commit: Markdown-only commit — skipping lint + tests."
+  exit 0
+fi
+
+# Require the word itself: a script that silently does nothing also exits 0.
+if [ "$(node "$REPO_ROOT/scripts/verify-stamp.mjs" 2>/dev/null)" = "verified" ]; then
+  echo "pre-commit: 'npm run verify' already passed on this exact content — skipping lint + tests."
+  exit 0
+fi
 
 FAILED=0
 

@@ -5,11 +5,8 @@
       "Bash(npm run *)",
       "Bash(gh pr *)",
       "Bash(git fetch *)",
-      "Bash(gh api *)",
-      "Bash(git checkout *)",
       "Bash(git pull *)",
-      "Bash(npm install *)",
-      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\('title:', d['title']\\); print\\('mergeable:', d['mergeable']\\); checks = d.get\\('statusCheckRollup', []\\); [print\\(c['name'], c.get\\('conclusion','?'\\), c.get\\('status','?'\\)\\) for c in checks]\")"
+      "Bash(npm install *)"
     ],
     "deny": [
       "Read(**/.aws/credentials)",
