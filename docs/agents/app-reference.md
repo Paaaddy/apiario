@@ -118,7 +118,7 @@ Use `findByText` (not `getByText`) for post-interaction assertions to avoid Reac
 
 GitHub Actions targets Cloudflare Pages on every push to `master`, with trusted PR previews. The build uses `/`. Setup and go-live checks: `docs/cloudflare-pages.md`.
 
-CI gates: the `build` job runs `npm run verify`, and remains the required status check on pull requests targeting `master`. A pre-commit hook runs `npm run lint`, `npm run test:run` and `npm run test:timezone`; `npm install` enables it through the `prepare` script (see `hooks/README.md`). Release PRs get their `build` check from a `workflow_dispatch` that `release.yml` starts.
+CI gates: the `build` job runs `npm run verify`, and remains the required status check on pull requests targeting `master`. A pre-commit hook blocks commits on `master` and runs lint, tests and timezone regressions, with skips described in `hooks/README.md`; `npm install` enables it through the `prepare` script. Release PRs get their `build` check from a `workflow_dispatch` that `release.yml` starts.
 
 Dependency automation: `dependabot-automerge.yml` squash-merges Dependabot development patch and minor PRs reactively (on `workflow_run` after **Deploy to Cloudflare Pages** succeeds); production updates, major bumps and grouped updates containing a major are left open for review. `weekly-dependabot-audit.yml` runs Thursdays at 03:00 UTC, requests rebases on conflicting PRs, and files a labelled audit issue. See the Automation section of README.md.
 

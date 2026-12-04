@@ -1,8 +1,21 @@
 # Git hooks
 
-This repo ships a shared `pre-commit` hook that enforces quality on every
-commit: it runs `npm run lint`, `npm run test:run` (tests in CI mode) and
-`npm run test:timezone`, and **blocks the commit** if any of them fails.
+This repo ships a shared `pre-commit` hook. It **blocks commits on `master`**,
+then runs `npm run lint`, `npm run test:run` (tests in CI mode) and
+`npm run test:timezone`, and blocks the commit if any of them fails.
+
+It skips those three checks when:
+
+- every staged file is Markdown (`.md`), or
+- the staged content is exactly what the last `npm run verify` passed, with the
+  same Node version. Stage everything verify saw, including new files; a partial
+  or later-edited commit is checked again. Ignored files are not compared, so
+  CI remains the authoritative run. Nor does it notice content that changes and
+  changes back while verify runs, so do not edit while verify runs. Verify runs
+  take turns through a lock shared by all worktrees.
+
+The `master` block covers `git commit`. Git does not run `pre-commit` for every
+other way of adding commits, such as a clean automatic merge.
 
 The hook lives in version control (`hooks/`) so it's shared across every
 harness and every clone — Claude, Codex, Cursor, plain `git`, etc.
