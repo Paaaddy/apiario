@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { LanguageProvider } from '../context/LanguageContext'
 import { ThemeProvider } from '../context/ThemeContext'
 import ColonyDetail from './ColonyDetail'
@@ -86,5 +86,73 @@ describe('ColonyDetail', () => {
     fireEvent.click(screen.getByLabelText(/2026-05-01/))
     fireEvent.click(screen.getByText('Delete'))
     expect(onDeleteInspection).toHaveBeenCalledWith('i1')
+  })
+})
+
+describe('ColonyDetail share status', () => {
+  const originalShare = globalThis.navigator.share
+  const originalClipboard = globalThis.navigator.clipboard
+
+  function setClipboard(value) {
+    Object.defineProperty(globalThis.navigator, 'clipboard', { value, writable: true, configurable: true })
+  }
+
+  afterEach(() => {
+    globalThis.navigator.share = originalShare
+    setClipboard(originalClipboard)
+  })
+
+  it('hands the report to the native share sheet without extra feedback', async () => {
+    const share = vi.fn(() => Promise.resolve())
+    globalThis.navigator.share = share
+    wrap(<ColonyDetail colonyRecord={record} onBack={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Share status' }))
+    await waitFor(() => expect(share).toHaveBeenCalledTimes(1))
+    expect(share).toHaveBeenCalledWith({ text: expect.stringContaining('Colony “Apple Tree”') })
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+  })
+
+  it('stays silent when the user cancels the share sheet', async () => {
+    const abort = Object.assign(new Error('cancel'), { name: 'AbortError' })
+    globalThis.navigator.share = vi.fn(() => Promise.reject(abort))
+    wrap(<ColonyDetail colonyRecord={record} onBack={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Share status' }))
+    await waitFor(() => expect(globalThis.navigator.share).toHaveBeenCalled())
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+  })
+
+  it('announces that the report was copied when only the clipboard is available', async () => {
+    globalThis.navigator.share = undefined
+    const writeText = vi.fn(() => Promise.resolve())
+    setClipboard({ writeText })
+    wrap(<ColonyDetail colonyRecord={record} onBack={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Share status' }))
+    expect(await screen.findByText('Copied — paste it into your chat.')).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Copied — paste it into your chat.')
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Colony “Apple Tree”'))
+  })
+
+  it('shows the report in a selectable box when sharing is unsupported', async () => {
+    globalThis.navigator.share = undefined
+    setClipboard(undefined)
+    wrap(<ColonyDetail colonyRecord={record} onBack={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Share status' }))
+    expect(await screen.findByText(/Sharing is not available on this device/)).toBeInTheDocument()
+    const box = screen.getByRole('textbox', { name: 'Status report to copy' })
+    expect(box).toHaveAttribute('readonly')
+    expect(box.value).toContain('Colony “Apple Tree”')
+  })
+
+  it('drops stale feedback once the colony record changes', async () => {
+    globalThis.navigator.share = undefined
+    setClipboard({ writeText: vi.fn(() => Promise.resolve()) })
+    const { rerender } = wrap(<ColonyDetail colonyRecord={record} onBack={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Share status' }))
+    await screen.findByText('Copied — paste it into your chat.')
+    const changed = buildColonyRecord(colony, [...inspections, { id: 'i4', colonyId: 'col-1', date: '2026-06-20', varroa: 9 }])
+    rerender(
+      <ThemeProvider><LanguageProvider><ColonyDetail colonyRecord={changed} onBack={vi.fn()} /></LanguageProvider></ThemeProvider>
+    )
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
   })
 })
