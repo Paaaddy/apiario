@@ -16,6 +16,10 @@ _Avoid_: Checkup, visit, control.
 One colony together with its derived inspection history and metrics.
 _Avoid_: Colony view, hive summary.
 
+**Colony data**:
+The beekeeper's profile with its Colonies, their Inspections and the task log, as the app currently shows them. A Colony in its undo window is hidden from Colony data but still stored; settling Colony data commits that removal.
+_Avoid_: Store, app state, data session.
+
 **Backup**:
 A user-owned export file containing Apiario data that can be restored into the app.
 _Avoid_: Data port, dump.

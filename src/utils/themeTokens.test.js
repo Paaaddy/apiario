@@ -24,6 +24,17 @@ describe('themeTokens', () => {
     }
   })
 
+  it('defines readable varroa traffic-light colours for every theme and level', () => {
+    for (const theme of ['a', 'b', 'c']) {
+      for (const level of ['high', 'watch', 'ok']) {
+        const { fg, bg } = THEME_PALETTES[theme].varroa[level]
+        expect(fg).toMatch(/^#[0-9a-f]{6}$/)
+        expect(bg).toMatch(/^#[0-9a-f]{6}$/)
+        expect(fg).not.toBe(bg)
+      }
+    }
+  })
+
   it('falls back to theme A for an unknown theme', () => {
     expect(themeColors('nope')).toBe(THEME_PALETTES.a)
   })
