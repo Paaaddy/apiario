@@ -72,22 +72,50 @@ function buildSetupActions(colonies) {
 function buildFirstInspectionAction(colonies, latestByColony, inspections) {
   const undated = colonies.filter((colony) => !latestByColony.has(colony.id))
   if (undated.length === 0) return []
-  if (colonies.length === 1 && !inspections.some((inspection) => inspection.colonyId === colonies[0].id)) return [{
-    id: 'setup-first-inspection',
+  const inspectedIds = new Set(inspections.map((inspection) => inspection.colonyId))
+  const neverInspected = undated.filter((colony) => !inspectedIds.has(colony.id))
+  const withoutValidDate = undated.filter((colony) => inspectedIds.has(colony.id))
+  return [
+    ...buildNeverInspectedAction(colonies, neverInspected),
+    ...withoutValidDate.map((colony) => ({
+      id: `setup-dated-inspection-${colony.id}`,
+      kind: 'setup',
+      title: withValues(s.next_dated_inspection_title, { name: colony.name }),
+      reason: s.next_dated_inspection_reason,
+      urgency: 'important',
+      target: { tab: 'inspect', colonyId: colony.id },
+    })),
+  ]
+}
+
+// Colonies without any Inspection share one Next action, so a fresh apiary
+// of ten seeded colonies does not push every other action off the list.
+function buildNeverInspectedAction(colonies, neverInspected) {
+  if (neverInspected.length === 0) return []
+  const [first] = neverInspected
+  const base = {
     kind: 'setup',
+    urgency: 'important',
+    target: { tab: 'inspect', colonyId: first.id },
+  }
+  if (colonies.length === 1) return [{
+    ...base,
+    id: 'setup-first-inspection',
     title: s.next_first_inspection_title,
     reason: s.next_first_inspection_reason,
-    urgency: 'important',
-    target: { tab: 'inspect', colonyId: undated[0].id },
   }]
-  return undated.map((colony) => ({
-    id: `setup-dated-inspection-${colony.id}`,
-    kind: 'setup',
-    title: withValues(s.next_dated_inspection_title, { name: colony.name }),
-    reason: s.next_dated_inspection_reason,
-    urgency: 'important',
-    target: { tab: 'inspect', colonyId: colony.id },
-  }))
+  if (neverInspected.length === 1) return [{
+    ...base,
+    id: `setup-first-inspection-${first.id}`,
+    title: withValues(s.next_first_inspection_named_title, { name: first.name }),
+    reason: s.next_first_inspection_reason,
+  }]
+  return [{
+    ...base,
+    id: 'setup-first-inspections',
+    title: s.next_first_inspections_title,
+    reason: withValues(s.next_first_inspections_reason, { count: neverInspected.length, name: first.name }),
+  }]
 }
 
 function buildDiagnosisWarnings(colonies, latestByColony) {

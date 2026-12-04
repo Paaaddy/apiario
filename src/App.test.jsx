@@ -170,14 +170,15 @@ describe('Next action destinations', () => {
     expect(await screen.findByText('Das gewählte Volk oder die Aufgabe ist nicht mehr verfügbar.')).toBeInTheDocument()
   }, 15000)
 
-  it('offers a dated Inspection for a Colony with only invalid dates without inventing a warning or age', async () => {
+  it('offers a first Inspection for a Colony whose only record has an unreadable date, without inventing a warning or age', async () => {
     seed([
       { id: 'apple', colonyId: 'a', date: '2026-04-14', ...healthy },
       { id: 'birch', colonyId: 'b', date: { broken: true }, ...healthy, queenStatus: 'not_seen' },
     ])
     render(<App />)
     const actions = await screen.findByRole('region', { name: 'Next actions' })
-    const action = within(actions).getByRole('button', { name: /Record a dated inspection for Birch/ })
+    // An object-valued date is unsafe to render, so the record is not loaded and Birch has no usable Inspection.
+    const action = within(actions).getByRole('button', { name: /Record the first inspection for Birch/ })
     expect(within(actions).queryByText(/Possible issue in Birch/)).not.toBeInTheDocument()
     expect(within(actions).queryByText(/days ago/)).not.toBeInTheDocument()
     fireEvent.click(action)
