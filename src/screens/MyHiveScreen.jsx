@@ -7,6 +7,7 @@ import LogSection from './LogSection'
 import ProfileSection from './ProfileSection'
 import ColoniesSection from './ColoniesSection'
 import ColonyDetail from './ColonyDetail'
+import TreatmentRegister from './TreatmentRegister'
 import InspectionTab from './InspectionTab'
 import MyHiveTabStrip from '../components/MyHiveTabStrip'
 import HexWatermark from '../components/HexWatermark'
@@ -31,6 +32,7 @@ export default function MyHiveScreen({
   const { theme } = useTheme()
   const [activeTab, setActiveTab] = useState('colonies')
   const [selectedColonyId, setSelectedColonyId] = useState(null)
+  const [isRegisterOpen, setIsRegisterOpen] = useState(false)
 
   const colonies = profile?.colonies ?? []
   const colonyRecords = useColonyRecords(colonies, inspections)
@@ -62,16 +64,36 @@ export default function MyHiveScreen({
             />
           </>
         )
-      case 'inspections':
+      case 'inspections': {
+        if (isRegisterOpen) {
+          return (
+            <TreatmentRegister
+              inspections={inspections}
+              colonies={colonies}
+              onBack={() => setIsRegisterOpen(false)}
+            />
+          )
+        }
+        const c = themeColors(theme)
         return (
-          <InspectionTab 
-            inspections={inspections} 
-            colonies={colonies} 
-            onAdd={onAddInspection} 
-            onUpdate={onUpdateInspection} 
-            onDelete={onDeleteInspection} 
-          />
+          <>
+            <button
+              type="button"
+              onClick={() => setIsRegisterOpen(true)}
+              style={{ width: '100%', marginBottom: 12, padding: '10px 12px', borderRadius: 12, border: `1px dashed ${c.border}`, background: 'transparent', color: c.inkMid, fontSize: 13, fontWeight: 600, cursor: 'pointer', textAlign: 'left' }}
+            >
+              {t(s.treatment_register_title)} →
+            </button>
+            <InspectionTab
+              inspections={inspections}
+              colonies={colonies}
+              onAdd={onAddInspection}
+              onUpdate={onUpdateInspection}
+              onDelete={onDeleteInspection}
+            />
+          </>
         )
+      }
       case 'log':
         return (
           <LogSection
