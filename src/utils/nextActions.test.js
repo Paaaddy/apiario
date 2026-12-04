@@ -76,6 +76,83 @@ describe('buildNextActions', () => {
     })
   })
 
+  it('groups several never-inspected colonies into one first-inspection action', () => {
+    const actions = buildNextActions({
+      profile: {
+        colonies: [
+          { id: 'c1', name: 'Hive 1' },
+          { id: 'c2', name: 'Hive 2' },
+          { id: 'c3', name: 'Hive 3' },
+        ],
+        experience: 0,
+      },
+      inspections: [],
+      season: 'winter',
+      tasks: [springTask],
+      completedTaskIds: new Set(),
+      today: new Date(2026, 11, 2),
+    })
+
+    const setup = actions.filter((action) => action.kind === 'setup')
+    expect(setup).toHaveLength(1)
+    expect(setup[0]).toMatchObject({
+      id: 'setup-first-inspections',
+      target: { tab: 'inspect', colonyId: 'c1' },
+      title: { en: 'Record first inspections', de: 'Erste Kontrollen erfassen' },
+      reason: { en: '3 colonies have no inspection yet. Start with Hive 1.' },
+    })
+    expect(actions.some((action) => action.id.startsWith('setup-dated-inspection'))).toBe(false)
+  })
+
+  it('names the one never-inspected colony when others already have inspections', () => {
+    const actions = buildNextActions({
+      profile: {
+        colonies: [
+          { id: 'c1', name: 'Blue Hive' },
+          { id: 'c2', name: 'Garden Hive' },
+        ],
+        experience: 1,
+      },
+      inspections: [{ id: 'i1', colonyId: 'c1', date: '2026-04-14', queenStatus: 'seen' }],
+      season: 'spring',
+      tasks: [],
+      completedTaskIds: new Set(),
+      today: new Date(2026, 3, 15),
+    })
+
+    expect(actions[0]).toMatchObject({
+      id: 'setup-first-inspection-c2',
+      target: { tab: 'inspect', colonyId: 'c2' },
+      title: { en: 'Record the first inspection for Garden Hive' },
+      reason: { en: 'One inspection makes colony guidance more precise.' },
+    })
+  })
+
+  it('keeps the dated-inspection prompt for colonies whose inspections lack a valid date', () => {
+    const actions = buildNextActions({
+      profile: {
+        colonies: [
+          { id: 'c1', name: 'Blue Hive' },
+          { id: 'c2', name: 'Garden Hive' },
+        ],
+        experience: 1,
+      },
+      inspections: [
+        { id: 'i1', colonyId: 'c1', date: '2026-04-14', queenStatus: 'seen' },
+        { id: 'i2', colonyId: 'c2', date: 'not-a-date', queenStatus: 'seen' },
+      ],
+      season: 'spring',
+      tasks: [],
+      completedTaskIds: new Set(),
+      today: new Date(2026, 3, 15),
+    })
+
+    expect(actions[0]).toMatchObject({
+      id: 'setup-dated-inspection-c2',
+      title: { en: 'Record a dated inspection for Garden Hive' },
+    })
+  })
+
   it('surfaces diagnosis warnings before overdue inspections and seasonal work', () => {
     const actions = buildNextActions({
       profile: { colonies: [{ id: 'c1', name: 'Blue Hive' }], experience: 1 },

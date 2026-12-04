@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ThemeProvider } from '../context/ThemeContext'
 import { LanguageProvider } from '../context/LanguageContext'
+import { ColonyDataProvider } from '../context/ColonyDataContext'
 import ProfileSection from './ProfileSection'
 import { strings as s } from '../i18n/strings'
 
@@ -10,7 +11,7 @@ beforeEach(() => { localStorage.setItem('apiario-locale', 'en') })
 afterEach(() => { localStorage.clear() })
 
 function wrap(ui) {
-  return render(<ThemeProvider><LanguageProvider>{ui}</LanguageProvider></ThemeProvider>)
+  return render(<ThemeProvider><LanguageProvider><ColonyDataProvider>{ui}</ColonyDataProvider></LanguageProvider></ThemeProvider>)
 }
 
 const mockProfile = {

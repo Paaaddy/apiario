@@ -121,6 +121,32 @@ export const strings = {
   },
   about_creator: { de: 'Entwickelt von @Paaaddy', en: 'Created by @Paaaddy' },
 
+  // Bee year review (My Hive → Colonies)
+  yearreview_title:         { de: 'Mein Bienenjahr',                                      en: 'My beekeeping year'                          },
+  yearreview_entry_hint:    { de: 'Dein Jahr über alle Völker auf einen Blick – zum Teilen.', en: 'Your whole year across all colonies – ready to share.' },
+  yearreview_back:          { de: 'Zurück',                                                en: 'Back'                                        },
+  yearreview_year_group:    { de: 'Jahr wählen',                                           en: 'Choose year'                                 },
+  yearreview_harvest_label: { de: 'kg Honig geerntet',                                     en: 'kg of honey harvested'                       },
+  yearreview_count_label:   { de: 'Kontrollen',                                            en: 'inspections'                                 },
+  yearreview_stat_inspections: { de: 'Kontrollen',                                         en: 'Inspections'                                 },
+  yearreview_stat_colonies: { de: 'Kontrollierte Völker',                                  en: 'Colonies inspected'                          },
+  yearreview_stat_busiest:  { de: 'Stärkster Monat',                                       en: 'Busiest month'                               },
+  yearreview_stat_treatments: { de: 'Behandlungen',                                        en: 'Treatments'                                  },
+  yearreview_stat_varroa:   { de: 'Ø Varroa',                                              en: 'Avg varroa'                                  },
+  yearreview_varroa_peak:   { de: 'Höchstwert {peak}',                                     en: 'Peak {peak}'                                 },
+  yearreview_stat_queen:    { de: 'Königin gesichtet',                                     en: 'Queen sightings'                             },
+  yearreview_stat_tasks:    { de: 'Erledigte Aufgaben',                                    en: 'Tasks completed'                             },
+  yearreview_stat_notes:    { de: 'Eigene Notizen',                                        en: 'Own notes'                                   },
+  yearreview_top_colony:    { de: 'Stärkstes Volk',                                        en: 'Top colony'                                  },
+  yearreview_removed_colony: { de: 'Entferntes Volk',                                      en: 'Removed colony'                              },
+  yearreview_months_label:  { de: 'Kontrollen pro Monat',                                  en: 'Inspections per month'                       },
+  yearreview_span:          { de: 'Erste Kontrolle {first}, letzte {last}',                en: 'First inspection {first}, last {last}'       },
+  yearreview_empty:         { de: 'Für {year} gibt es noch keine Einträge. Kontrollen und erledigte Aufgaben erscheinen hier automatisch.', en: 'Nothing recorded for {year} yet. Inspections and completed tasks appear here automatically.' },
+  yearreview_share:         { de: 'Mein Jahr teilen',                                      en: 'Share my year'                               },
+  yearreview_share_text_harvest: { de: 'Mein Bienenjahr {year}: {kg} kg Honig aus {colonies} Völkern, {count} Kontrollen.', en: 'My beekeeping year {year}: {kg} kg of honey from {colonies} colonies, {count} inspections.' },
+  yearreview_share_text_plain:   { de: 'Mein Bienenjahr {year}: {count} Kontrollen an {colonies} Völkern.', en: 'My beekeeping year {year}: {count} inspections across {colonies} colonies.' },
+  yearreview_share_unsupported:  { de: 'Teilen wird auf diesem Gerät nicht unterstützt.',   en: 'Sharing is not supported on this device.' },
+
   // Data backup / export-import
   data_title:       { de: 'Datensicherung',                          en: 'Data & backup'                  },
   data_hint:        { de: 'Exportiere deine Daten als Backup oder stelle sie aus einer Datei wieder her.', en: 'Export your data as a backup or restore it from a file.' },
@@ -287,6 +313,15 @@ export const strings = {
   insp_treatment_feeding:     { de: 'Füttern',                     en: 'Feeding'                  },
   insp_treatment_queen:       { de: 'Wechsel Königin',             en: 'Queen replacement'        },
   insp_treatment_other:       { de: 'Sonstige',                    en: 'Other'                    },
+  // Treatment register (derived from inspections; CSV export)
+  treatment_register_title:          { de: 'Behandlungsregister',  en: 'Treatment register' },
+  treatment_register_back:           { de: 'Zurück zu den Kontrollen', en: 'Back to inspections' },
+  treatment_register_note:           { de: 'Das Register wird aus deinen Kontrollen abgeleitet. Das gesetzliche Bestandsbuch verlangt unter Umständen weitere Angaben: Präparat, Chargennummer, Dosis und Wartezeit. Trage sie in den Notizen der jeweiligen Kontrolle ein.', en: 'The register is derived from your inspections. The legal Bestandsbuch may require more details: product, batch number, dose and withdrawal period. Record them in the notes of the inspection.' },
+  treatment_register_empty:          { de: 'Noch keine Behandlungen. Behandlungen, die du bei einer Kontrolle erfasst, erscheinen hier.', en: 'No treatments yet. Treatments recorded in an inspection appear here.' },
+  treatment_register_year:           { de: 'Jahr',                en: 'Year'               },
+  treatment_register_export:         { de: 'CSV exportieren',     en: 'Export CSV'         },
+  treatment_register_colony_removed: { de: 'Volk entfernt',       en: 'Removed colony'     },
+  treatment_register_col_colony:     { de: 'Volk',                en: 'Colony'             },
   insp_save:                  { de: 'Speichern',                   en: 'Save'                     },
   insp_cancel:                { de: 'Abbrechen',                   en: 'Cancel'                   },
   insp_delete:                { de: 'Löschen',                     en: 'Delete'                   },
@@ -428,6 +463,18 @@ export const strings = {
   next_first_inspection_reason: {
     de: 'Eine Kontrolle macht die Hinweise zu deinen Völkern genauer.',
     en: 'One inspection makes colony guidance more precise.',
+  },
+  next_first_inspection_named_title: {
+    de: 'Erste Kontrolle für {name} erfassen',
+    en: 'Record the first inspection for {name}',
+  },
+  next_first_inspections_title: {
+    de: 'Erste Kontrollen erfassen',
+    en: 'Record first inspections',
+  },
+  next_first_inspections_reason: {
+    de: '{count} Völker sind noch nicht kontrolliert. Beginne mit {name}.',
+    en: '{count} colonies have no inspection yet. Start with {name}.',
   },
   next_dated_inspection_title: {
     de: 'Datierte Kontrolle für {name} erfassen',
