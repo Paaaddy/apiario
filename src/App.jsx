@@ -2,15 +2,13 @@ import { useEffect, useMemo, lazy, Suspense } from 'react'
 import { LanguageProvider } from './context/LanguageContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { useLanguage } from './hooks/useLanguage'
-import { useProfile } from './hooks/useProfile'
-import { useTaskLog } from './hooks/useTaskLog'
-import { useInspections } from './hooks/useInspections'
+import { ColonyDataProvider } from './context/ColonyDataContext'
+import { useColonyData } from './hooks/useColonyData'
 import { usePwaInstallPrompt } from './hooks/usePwaInstallPrompt'
 import { useAppBadge } from './hooks/useAppBadge'
 import { pendingUrgentCount } from './utils/seasonGuidance'
 import { useCurrentDate } from './hooks/useCurrentDate'
 import { useHandsFreeSession } from './hooks/useHandsFreeSession'
-import { useColonyRemoval } from './hooks/useColonyRemoval'
 import { useNavigationHandoff } from './hooks/useNavigationHandoff'
 import { strings as s } from './i18n/strings'
 import UpdateNotice from './components/UpdateNotice'
@@ -37,29 +35,15 @@ const LearnScreen   = lazy(() => import('./screens/LearnScreen'))
 const DEBUG = import.meta.env.DEV && new URLSearchParams(window.location.search).has('debug')
 function AppContent() {
   const { locale, t } = useLanguage()
-  const { profile: storedProfile, updateProfile, completeOnboarding, addColony, updateColony, removeColony, persistenceError: profileError, retrySave: retryProfile } = useProfile()
-  const { log, completedTaskIds, toggleTask, addCustomEntry, deleteEntry, persistenceError: logError, retrySave: retryLog } = useTaskLog()
-  const { inspections: storedInspections, addInspection, updateInspection, removeInspection, removeInspectionsByColonyId, persistenceError: inspectionError, retrySave: retryInspections } = useInspections()
-  const storageNotice = (profileError || logError || inspectionError) && (
-    <StorageNotice error={profileError || logError || inspectionError} onRetry={() => {
-      if (profileError) retryProfile()
-      if (logError) retryLog()
-      if (inspectionError) retryInspections()
-    }} />
-  )
+  const {
+    profile, inspections, log, completedTaskIds,
+    updateProfile, completeOnboarding, addColony, updateColony,
+    addInspection, updateInspection, removeInspection,
+    toggleTask, addCustomEntry, deleteEntry,
+    storage, removal,
+  } = useColonyData()
+  const storageNotice = storage.error && <StorageNotice error={storage.error} onRetry={storage.retry} />
 
-  const colonyRemoval = useColonyRemoval(removeColony, removeInspectionsByColonyId, { colonies: storedProfile.colonies })
-  // A Colony in its undo window is hidden everywhere but still stored, so
-  // Undo restores it, with every Inspection, exactly as it was.
-  const hiddenColonyId = colonyRemoval.undoable?.colonyId ?? null
-  const profile = useMemo(
-    () => hiddenColonyId === null ? storedProfile : { ...storedProfile, colonies: (storedProfile.colonies ?? []).filter((colony) => colony.id !== hiddenColonyId) },
-    [storedProfile, hiddenColonyId]
-  )
-  const inspections = useMemo(
-    () => hiddenColonyId === null ? storedInspections : storedInspections.filter((inspection) => inspection.colonyId !== hiddenColonyId),
-    [storedInspections, hiddenColonyId]
-  )
   // The navigation handoff seam owns which tab is showing, what the current
   // handoff is, whether its target still exists, and the notice that says so.
   const navigation = useNavigationHandoff({ colonies: profile.colonies, inspections })
@@ -110,17 +94,17 @@ function AppContent() {
       <BackupRecoveryNotice />
       {storageNotice}
       <UpdateNotice />
-      {colonyRemoval.pendingColonyId && (
+      {removal.failedColonyId && (
         <div role="alert" className="shrink-0 border-b border-honey-dark bg-cream p-3 text-brown">
           <p className="text-sm font-semibold">{t(s.colony_delete_failed)}</p>
-          <button type="button" onClick={colonyRemoval.retry} className="mt-2 rounded-lg bg-honey px-3 py-2 font-semibold text-brown">{t(s.colony_delete_retry)}</button>
+          <button type="button" onClick={removal.retry} className="mt-2 rounded-lg bg-honey px-3 py-2 font-semibold text-brown">{t(s.colony_delete_retry)}</button>
         </div>
       )}
-      {colonyRemoval.undoable && (
+      {removal.undoable && (
         <UndoNotice
-          message={t(s.colony_deleted).replace('{name}', colonyRemoval.undoable.name)}
+          message={t(s.colony_deleted).replace('{name}', removal.undoable.name)}
           actionLabel={t(s.colony_delete_undo)}
-          onAction={colonyRemoval.undo}
+          onAction={removal.undo}
         />
       )}
       <VoiceNotice feedback={handsFree.feedback} onRestart={handsFree.start} onDismiss={handsFree.dismissFeedback} />
@@ -161,7 +145,7 @@ function AppContent() {
               onDeleteEntry={deleteEntry}
               onAddColony={addColony}
               onUpdateColony={updateColony}
-              onRemoveColony={colonyRemoval.remove}
+              onRemoveColony={removal.remove}
               inspections={inspections}
               onAddInspection={addInspection}
               onUpdateInspection={updateInspection}
@@ -196,7 +180,9 @@ export default function App() {
     <ThemeProvider>
       <LanguageProvider>
         <ErrorBoundary>
-          <AppContent />
+          <ColonyDataProvider>
+            <AppContent />
+          </ColonyDataProvider>
         </ErrorBoundary>
         {DEBUG && <DebugPanel />}
       </LanguageProvider>
