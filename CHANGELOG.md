@@ -5,15 +5,10 @@
 
 ### Features
 
-* bee year review across colonies ([68c6e40](https://github.com/Paaaddy/apiario/commit/68c6e40e041044eb330742b6281c9d4d47911339))
 * bee year review across colonies ([b63318d](https://github.com/Paaaddy/apiario/commit/b63318d0d58bf659abf4f8b700b0bc71e66a8617))
-* persona review and grouped first-inspection next actions ([1b3dbe6](https://github.com/Paaaddy/apiario/commit/1b3dbe6894e8f4264b5987832335353105e4b606))
 * persona review and grouped first-inspection next actions ([6a8cc76](https://github.com/Paaaddy/apiario/commit/6a8cc767ac54fa045578ea29fb52893c414d9276))
-* seasonal varroa traffic light on inspections and colonies ([00d2dd9](https://github.com/Paaaddy/apiario/commit/00d2dd93020c039ee4044d54c3b31c376cbbdd6c))
 * seasonal varroa traffic light on inspections and colonies ([82c80e4](https://github.com/Paaaddy/apiario/commit/82c80e4d3c6a554840f9bd6c094c93b1faafebf9))
-* share colony status as a mentor report ([243ec26](https://github.com/Paaaddy/apiario/commit/243ec26b41ecb738f8a33bf5883a38ed1b8ae604))
 * share colony status as a mentor report ([9c21eb7](https://github.com/Paaaddy/apiario/commit/9c21eb745f21e5e865d218d023c2d899f835eb59))
-* treatment register with CSV export ([9753569](https://github.com/Paaaddy/apiario/commit/9753569351b3c6222144abf7ac12a0f5c2a18078))
 * treatment register with CSV export ([ac27bc4](https://github.com/Paaaddy/apiario/commit/ac27bc4eb716ea0635e4159b7652d47993a327af))
 
 
