@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.11.0](https://github.com/Paaaddy/apiario/compare/v2.10.1...v2.11.0) (2026-12-04)
+
+
+### Features
+
+* bee year review across colonies ([b63318d](https://github.com/Paaaddy/apiario/commit/b63318d0d58bf659abf4f8b700b0bc71e66a8617))
+* persona review and grouped first-inspection next actions ([6a8cc76](https://github.com/Paaaddy/apiario/commit/6a8cc767ac54fa045578ea29fb52893c414d9276))
+* seasonal varroa traffic light on inspections and colonies ([82c80e4](https://github.com/Paaaddy/apiario/commit/82c80e4d3c6a554840f9bd6c094c93b1faafebf9))
+* share colony status as a mentor report ([9c21eb7](https://github.com/Paaaddy/apiario/commit/9c21eb745f21e5e865d218d023c2d899f835eb59))
+* treatment register with CSV export ([ac27bc4](https://github.com/Paaaddy/apiario/commit/ac27bc4eb716ea0635e4159b7652d47993a327af))
+
+
+### Bug Fixes
+
+* **inspections:** write schemaVersion once on new Inspections ([36fda6b](https://github.com/Paaaddy/apiario/commit/36fda6b4c75c980ccd2a30291d57edbf5a87d687))
+
 ## [2.10.1](https://github.com/Paaaddy/apiario/compare/v2.10.0...v2.10.1) (2026-11-25)
 
 
