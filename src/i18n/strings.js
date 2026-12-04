@@ -313,6 +313,15 @@ export const strings = {
   insp_treatment_feeding:     { de: 'Füttern',                     en: 'Feeding'                  },
   insp_treatment_queen:       { de: 'Wechsel Königin',             en: 'Queen replacement'        },
   insp_treatment_other:       { de: 'Sonstige',                    en: 'Other'                    },
+  // Treatment register (derived from inspections; CSV export)
+  treatment_register_title:          { de: 'Behandlungsregister',  en: 'Treatment register' },
+  treatment_register_back:           { de: 'Zurück zu den Kontrollen', en: 'Back to inspections' },
+  treatment_register_note:           { de: 'Das Register wird aus deinen Kontrollen abgeleitet. Das gesetzliche Bestandsbuch verlangt unter Umständen weitere Angaben: Präparat, Chargennummer, Dosis und Wartezeit. Trage sie in den Notizen der jeweiligen Kontrolle ein.', en: 'The register is derived from your inspections. The legal Bestandsbuch may require more details: product, batch number, dose and withdrawal period. Record them in the notes of the inspection.' },
+  treatment_register_empty:          { de: 'Noch keine Behandlungen. Behandlungen, die du bei einer Kontrolle erfasst, erscheinen hier.', en: 'No treatments yet. Treatments recorded in an inspection appear here.' },
+  treatment_register_year:           { de: 'Jahr',                en: 'Year'               },
+  treatment_register_export:         { de: 'CSV exportieren',     en: 'Export CSV'         },
+  treatment_register_colony_removed: { de: 'Volk entfernt',       en: 'Removed colony'     },
+  treatment_register_col_colony:     { de: 'Volk',                en: 'Colony'             },
   insp_save:                  { de: 'Speichern',                   en: 'Save'                     },
   insp_cancel:                { de: 'Abbrechen',                   en: 'Cancel'                   },
   insp_delete:                { de: 'Löschen',                     en: 'Delete'                   },
@@ -447,6 +456,18 @@ export const strings = {
   next_first_inspection_reason: {
     de: 'Eine Kontrolle macht die Hinweise zu deinen Völkern genauer.',
     en: 'One inspection makes colony guidance more precise.',
+  },
+  next_first_inspection_named_title: {
+    de: 'Erste Kontrolle für {name} erfassen',
+    en: 'Record the first inspection for {name}',
+  },
+  next_first_inspections_title: {
+    de: 'Erste Kontrollen erfassen',
+    en: 'Record first inspections',
+  },
+  next_first_inspections_reason: {
+    de: '{count} Völker sind noch nicht kontrolliert. Beginne mit {name}.',
+    en: '{count} colonies have no inspection yet. Start with {name}.',
   },
   next_dated_inspection_title: {
     de: 'Datierte Kontrolle für {name} erfassen',
