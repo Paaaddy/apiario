@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { LanguageProvider } from '../context/LanguageContext'
+import { ColonyDataProvider } from '../context/ColonyDataContext'
 import Onboarding from './Onboarding'
 import { strings as s } from '../i18n/strings'
 
@@ -26,7 +27,7 @@ beforeEach(() => { localStorage.setItem('apiario-locale', 'en') })
 afterEach(() => { localStorage.clear() })
 
 function wrap(ui) {
-  return render(<LanguageProvider>{ui}</LanguageProvider>)
+  return render(<LanguageProvider><ColonyDataProvider>{ui}</ColonyDataProvider></LanguageProvider>)
 }
 
 // Helper: advance past welcome, features, and privacy screens to reach the questions
