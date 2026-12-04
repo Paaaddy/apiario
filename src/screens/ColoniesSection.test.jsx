@@ -230,3 +230,20 @@ describe('ColoniesSection', () => {
     expect(screen.queryByText(/Never inspected/)).not.toBeInTheDocument()
   })
 })
+
+describe('ColoniesSection varroa traffic light', () => {
+  it('shows the latest measured mite count per colony with its date and seasonal badge', () => {
+    const records = buildColonyRecords(sampleColonies, [
+      { id: 'v1', colonyId: 'col-1', date: '2026-06-01', varroa: 1.2 },
+      { id: 'v2', colonyId: 'col-1', date: '2026-06-20', varroa: null },
+    ])
+    wrap(<ColoniesSection colonyRecords={records} />)
+    expect(screen.getByText(/Varroa \/ 100 bees: 1\.2 · 2026-06-01/)).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /In range/ })).toBeInTheDocument()
+  })
+
+  it('omits the varroa line when no inspection of the colony has a count', () => {
+    wrap(<ColoniesSection colonyRecords={sampleRecords} />)
+    expect(screen.queryByText(/Varroa \/ 100 bees:/)).not.toBeInTheDocument()
+  })
+})

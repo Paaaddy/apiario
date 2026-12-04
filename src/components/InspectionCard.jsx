@@ -3,6 +3,7 @@ import { useLanguage } from '../hooks/useLanguage'
 import { useTheme } from '../hooks/useTheme'
 import { strings as s } from '../i18n/strings'
 import { themeColors } from '../utils/themeTokens'
+import VarroaBadge from './VarroaBadge'
 
 const QUEEN_EMOJI = { seen: '👑', eggs: '🥚', larvae: '🐛', not_seen: '❓' }
 
@@ -17,11 +18,14 @@ function ScaleDots({ value }) {
   )
 }
 
-function DetailRow({ label, value, ink, inkMid }) {
+function DetailRow({ label, value, ink, inkMid, badge = null }) {
   return (
     <tr>
       <td style={{ fontSize: 12, color: inkMid, paddingBottom: 4, paddingRight: 12, whiteSpace: 'nowrap', verticalAlign: 'top' }}>{label}</td>
-      <td style={{ fontSize: 13, color: ink, paddingBottom: 4 }}>{String(value)}</td>
+      <td style={{ fontSize: 13, color: ink, paddingBottom: 4 }}>
+        {String(value)}
+        {badge && <span style={{ marginLeft: 8 }}>{badge}</span>}
+      </td>
     </tr>
   )
 }
@@ -95,6 +99,7 @@ export default function InspectionCard({ inspection, colonyName, onEdit, onDelet
                 value={inspection.varroa != null ? inspection.varroa : t(s.insp_varroa_not_tested)}
                 ink={ink}
                 inkMid={inkMid}
+                badge={<VarroaBadge value={inspection.varroa} date={inspection.date} />}
               />
               {inspection.treatment && (
                 <DetailRow label={t(s.insp_treatment_label)} value={s[`insp_treatment_${inspection.treatment}`] ? t(s[`insp_treatment_${inspection.treatment}`]) : inspection.treatment} ink={ink} inkMid={inkMid} />

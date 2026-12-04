@@ -33,6 +33,11 @@ export const THEME_PALETTES = {
     navActiveColor: '#3d1f00',
     navInactiveColor: '#6b7280',
     navHex: '#f5a623',
+    varroa: {
+      high: { fg: '#7f1d1d', bg: '#fee2e2' },
+      watch: { fg: '#854d0e', bg: '#fef3c7' },
+      ok: { fg: '#365314', bg: '#ecfccb' },
+    },
   },
   b: {
     bg: '#f4ecd8',
@@ -68,6 +73,11 @@ export const THEME_PALETTES = {
     navActiveColor: '#2b1d0e',
     navInactiveColor: '#98876b',
     navHex: '#f5a623',
+    varroa: {
+      high: { fg: '#7a1f1f', bg: '#f6dcd4' },
+      watch: { fg: '#6b4a0f', bg: '#efe0b0' },
+      ok: { fg: '#3f4f2a', bg: '#dfe6cf' },
+    },
   },
   c: {
     bg: '#faf6ee',
@@ -103,6 +113,11 @@ export const THEME_PALETTES = {
     navActiveColor: '#1c1410',
     navInactiveColor: 'rgba(255,255,255,0.9)',
     navHex: '#f5a623',
+    varroa: {
+      high: { fg: '#7f1d1d', bg: '#fecaca' },
+      watch: { fg: '#78350f', bg: '#fde68a' },
+      ok: { fg: '#14532d', bg: '#bbf7d0' },
+    },
   },
 }
 
