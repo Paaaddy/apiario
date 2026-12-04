@@ -10,6 +10,8 @@ import ColonyDetail from './ColonyDetail'
 import InspectionTab from './InspectionTab'
 import MyHiveTabStrip from '../components/MyHiveTabStrip'
 import HexWatermark from '../components/HexWatermark'
+import YearReview from '../components/YearReview'
+import YearReviewEntry from '../components/YearReviewEntry'
 import { themeColors } from '../utils/themeTokens'
 import { useColonyRecords, useSelectedColonyRecord } from '../hooks/useColonyRecords'
 
@@ -31,6 +33,7 @@ export default function MyHiveScreen({
   const { theme } = useTheme()
   const [activeTab, setActiveTab] = useState('colonies')
   const [selectedColonyId, setSelectedColonyId] = useState(null)
+  const [isYearReviewOpen, setIsYearReviewOpen] = useState(false)
 
   const colonies = profile?.colonies ?? []
   const colonyRecords = useColonyRecords(colonies, inspections)
@@ -50,8 +53,19 @@ export default function MyHiveScreen({
             />
           )
         }
+        if (isYearReviewOpen) {
+          return (
+            <YearReview
+              colonies={colonies}
+              inspections={inspections}
+              log={log}
+              onBack={() => setIsYearReviewOpen(false)}
+            />
+          )
+        }
         return (
           <>
+            <YearReviewEntry onOpen={() => setIsYearReviewOpen(true)} />
             <ColoniesSection
               colonyRecords={colonyRecords}
               onAdd={onAddColony}
