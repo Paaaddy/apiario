@@ -124,6 +124,19 @@ describe('MyHiveScreen', () => {
     expect(screen.getByText(/no inspections yet/i)).toBeInTheDocument()
   })
 
+  it('opens the year review from the colonies tab and returns to the colony list', async () => {
+    const user = userEvent.setup()
+    const profileWithColony = { ...profile, colonies: [{ id: 'c1', name: 'Test hive', notes: '', createdAt: '2026-01-01' }] }
+    wrap(<MyHiveScreen profile={profileWithColony} onUpdate={() => {}} inspections={[]} />)
+
+    await user.click(screen.getByRole('button', { name: /my beekeeping year/i }))
+    expect(screen.getByRole('button', { name: 'Back' })).toBeInTheDocument()
+    expect(screen.queryByText(/Test hive/)).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Back' }))
+    expect(screen.getByText(/Test hive/)).toBeInTheDocument()
+  })
+
   it('opens the treatment register from the inspections tab and returns to it', async () => {
     const user = userEvent.setup()
     const profileWithColony = { ...profile, colonies: [{ id: 'c1', name: 'Test hive', notes: '', createdAt: '2026-01-01' }] }
