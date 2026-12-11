@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdtempSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -73,13 +73,58 @@ it('awaits all verification checks and fails when any command fails', () => {
   mkdirSync(bin)
   writeFileSync(join(bin, 'npm'), '#!/bin/sh\necho "$*" >> "$CHECK_LOG"\nsleep 0.01\nif [ "$2" = "$FAIL_CHECK" ]; then exit 7; fi\n', { mode: 0o700 })
   const log = join(root, 'checks.log')
-  const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, CHECK_LOG: log, FAIL_CHECK: 'lint' }
-  const result = run('verify.mjs', [], { env })
+  const env = { ...gitEnv, PATH: `${bin}:${process.env.PATH}`, CHECK_LOG: log, FAIL_CHECK: 'lint' }
+  const result = run('verify.mjs', [], { cwd: root, env })
   expect(result.status).toBe(1)
   expect(result.stdout).toContain('lint: exit 7')
   expect(result.stdout).toContain('build -- --base /: exit 0')
   expect(readFileSync(log, 'utf8').trim().split('\n')).toHaveLength(5)
-  expect(run('verify.mjs', [], { env: { ...env, FAIL_CHECK: '' } }).status).toBe(0)
+  expect(result.stdout.trim().split('\n').at(-1)).toBe('verify: FAIL (lint)')
+  const passed = run('verify.mjs', [], { cwd: root, env: { ...env, FAIL_CHECK: '' } })
+  expect(passed.status).toBe(0)
+  expect(passed.stdout.trim().split('\n').at(-1)).toBe('verify: PASS')
+})
+
+// A git repository with a fake npm that logs each check it runs.
+function verifyProject() {
+  const root = fixture()
+  repository(root)
+  const bin = fixture()
+  const log = join(bin, 'checks.log')
+  writeFileSync(join(bin, 'npm'), '#!/bin/sh\necho "$*" >> "$CHECK_LOG"\n', { mode: 0o700 })
+  const env = { ...gitEnv, PATH: `${bin}:${process.env.PATH}`, CHECK_LOG: log }
+  const lock = join(root, '.git', 'verify.lock')
+  const holdLock = (pid) => {
+    mkdirSync(lock)
+    writeFileSync(join(lock, 'pid'), `${pid}\n`)
+  }
+  return { root, env, log, lock, holdLock }
+}
+
+it('waits for a running verify in another worktree, then runs and releases the lock', async () => {
+  const { root, env, log, lock, holdLock } = verifyProject()
+  holdLock(process.pid)
+  const child = spawn(process.execPath, [fileURLToPath(new URL('verify.mjs', import.meta.url))], { cwd: root, env })
+  let stdout = ''
+  child.stdout.on('data', (chunk) => { stdout += chunk })
+  const finished = new Promise((resolve) => child.on('close', resolve))
+  await new Promise((resolve) => setTimeout(resolve, 1500))
+  expect(existsSync(log)).toBe(false)
+  expect(stdout).toContain(`waiting for the verify run of pid ${process.pid}`)
+  rmSync(lock, { recursive: true })
+  expect(await finished).toBe(0)
+  expect(readFileSync(log, 'utf8').trim().split('\n')).toHaveLength(5)
+  expect(existsSync(lock)).toBe(false)
+}, 20000)
+
+it('takes over the lock of a verify run that died', () => {
+  const { root, env, log, lock, holdLock } = verifyProject()
+  const dead = spawnSync(process.execPath, ['-e', 'console.log(process.pid)'], { encoding: 'utf8' })
+  holdLock(Number(dead.stdout.trim()))
+  const result = run('verify.mjs', [], { cwd: root, env })
+  expect(result.status, result.stdout).toBe(0)
+  expect(readFileSync(log, 'utf8').trim().split('\n')).toHaveLength(5)
+  expect(existsSync(lock)).toBe(false)
 })
 
 it('runs both timezone checks even after failure, overriding the host timezone', () => {
