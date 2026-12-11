@@ -28,10 +28,17 @@ limited to contents and pull requests write. One-time setup:
 1. Create a GitHub App with the repository permissions **Contents** and
    **Pull requests** (read and write), without a webhook.
 2. Install it on this repository only.
-3. Add its client ID and a private key as the Actions secrets
-   `AUTOMERGE_APP_CLIENT_ID` and `AUTOMERGE_APP_PRIVATE_KEY`.
+3. Create an environment named `automerge` (Settings → Environments) and set
+   its deployment branches to **Selected branches**, with `master` only.
+4. Add the App's client ID and a private key to that environment as the secrets
+   `AUTOMERGE_APP_CLIENT_ID` and `AUTOMERGE_APP_PRIVATE_KEY`. Do not add them as
+   repository secrets: any workflow can read those, and this key can merge PRs.
 
 Without a valid client ID and key the run fails and the PR stays open.
+
+If the merge is refused only because the PR now has merge conflicts
+(a sibling bump merged first), the run ends green with a notice: Dependabot
+rebases the PR and a later run merges it. Any other refusal fails the run.
 
 Development dependency and Actions bumps use `chore` and `ci` commit prefixes, so
 only shipped dependency updates (`fix`) lead Release Please to cut a release.
