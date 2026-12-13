@@ -6,11 +6,14 @@ import RiskNote from './RiskNote'
 import { formatShortDate } from '../utils/format'
 import { themeColors } from '../utils/themeTokens'
 
+// `color` fills the urgency dot; `label` is the same hue darkened until small
+// text reaches 4.5:1 on the paper and glass surfaces of themes B and C.
 const URGENCY_STYLES = {
-  urgent:    { key: 'urgency_urgent',    border: 'border-red-400',  badge: 'bg-red-100 text-red-700',     color: '#c23b22' },
-  important: { key: 'urgency_important', border: 'border-honey',    badge: 'bg-amber-100 text-brown-mid', color: '#c98a1e' },
-  routine:   { key: 'urgency_routine',   border: 'border-gray-200', badge: 'bg-gray-100 text-gray-500',   color: '#98876b' },
+  urgent:    { key: 'urgency_urgent',    border: 'border-red-400',  badge: 'bg-red-100 text-red-700',     color: '#c23b22', label: '#a82f1a' },
+  important: { key: 'urgency_important', border: 'border-honey',    badge: 'bg-amber-100 text-brown-mid', color: '#c98a1e', label: '#855a12' },
+  routine:   { key: 'urgency_routine',   border: 'border-gray-200', badge: 'bg-gray-100 text-gray-600',   color: '#98876b', label: '#75654a' },
 }
+const DONE_LABEL = '#55663d'
 
 
 const TaskCard = memo(function TaskCard({ task, isChecked = false, checkedDate = null, onToggle }) {
@@ -53,7 +56,7 @@ const TaskCard = memo(function TaskCard({ task, isChecked = false, checkedDate =
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 3 }}>
             {!isChecked && <span style={{ width: 6, height: 6, borderRadius: '50%', background: dotColor, display: 'inline-block', flexShrink: 0 }} />}
-            <span style={{ fontFamily: 'var(--theme-font-mono)', fontSize: 9.5, letterSpacing: '1.5px', textTransform: 'uppercase', color: isChecked ? c.done : dotColor, fontWeight: 600 }}>
+            <span style={{ fontFamily: 'var(--theme-font-mono)', fontSize: 9.5, letterSpacing: '1.5px', textTransform: 'uppercase', color: isChecked ? DONE_LABEL : style.label, fontWeight: 600 }}>
               {isChecked ? `${t(s.done_badge)}${checkedDate ? ` · ${formatShortDate(checkedDate)}` : ''}` : t(s[style.key])}
             </span>
           </div>
@@ -91,15 +94,15 @@ const TaskCard = memo(function TaskCard({ task, isChecked = false, checkedDate =
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 3 }}>
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: urgencyColor, display: 'inline-block' }} />
-            <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: urgencyColor }}>
+            <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: isChecked ? DONE_LABEL : style.label }}>
               {isChecked ? `${t(s.done_badge)}${checkedDate ? ` · ${formatShortDate(checkedDate)}` : ''}` : t(s[style.key])}
             </span>
           </div>
-          <h3 style={{ margin: 0, fontFamily: '"Playfair Display", serif', fontSize: 20, fontWeight: 400, lineHeight: 1.15, color: isChecked ? 'rgba(28,20,16,0.35)' : c.ink, textDecoration: isChecked ? 'line-through' : 'none' }}>
+          <h3 style={{ margin: 0, fontFamily: '"Playfair Display", serif', fontSize: 20, fontWeight: 400, lineHeight: 1.15, color: isChecked ? c.inkMid : c.ink, textDecoration: isChecked ? 'line-through' : 'none' }}>
             {t(task.name)}
           </h3>
           {!isChecked && <p style={{ margin: '4px 0 0', fontSize: 12.5, color: c.inkMid, lineHeight: 1.45 }}>{t(task.why)}</p>}
-          {!isChecked && <RiskNote risk={task.risk} />}
+          {!isChecked && <RiskNote risk={task.risk} onLightSurface />}
         </div>
       </div>
     )
@@ -134,7 +137,7 @@ const TaskCard = memo(function TaskCard({ task, isChecked = false, checkedDate =
             </span>
           )}
           <div className="flex items-start justify-between gap-3">
-            <h3 className={`font-serif text-base font-semibold leading-snug flex-1 ${isChecked ? 'line-through text-brown/40' : 'text-brown'}`}>
+            <h3 className={`font-serif text-base font-semibold leading-snug flex-1 ${isChecked ? 'line-through text-brown-mid' : 'text-brown'}`}>
               {t(task.name)}
             </h3>
             {isChecked ? (

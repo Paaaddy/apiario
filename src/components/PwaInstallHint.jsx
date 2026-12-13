@@ -27,13 +27,13 @@ export default function PwaInstallHint({
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-wide text-brown-mid/70 font-semibold">{t(s.pwa_badge)}</p>
+          <p className="text-xs uppercase tracking-wide text-brown-mid font-semibold">{t(s.pwa_badge)}</p>
           <h3 className={`${compact ? 'text-base' : 'text-lg'} font-semibold text-brown mt-1`}>
             {t(s.pwa_title)}
           </h3>
           {!floating && <p className="text-sm text-brown-mid mt-1 leading-relaxed">{t(s.pwa_body)}</p>}
           {!installSupported && (
-            <p className="text-xs text-brown-mid/80 mt-2 leading-relaxed">
+            <p className="text-xs text-brown-mid mt-2 leading-relaxed">
               {t(s.pwa_manual_hint)}
             </p>
           )}
@@ -41,7 +41,7 @@ export default function PwaInstallHint({
         {dismissible && (
           <button
             onClick={dismiss}
-            className="text-brown-mid/70 text-sm"
+            className="text-brown-mid text-sm"
             aria-label={t(s.pwa_dismiss)}
           >
             ✕
@@ -58,7 +58,7 @@ export default function PwaInstallHint({
             {t(s.pwa_install_cta)}
           </button>
         )}
-        {!floating && <span className="text-xs text-brown-mid/80 self-center">{t(s.pwa_later_hint)}</span>}
+        {!floating && <span className="text-xs text-brown-mid self-center">{t(s.pwa_later_hint)}</span>}
       </div>
     </section>
   )

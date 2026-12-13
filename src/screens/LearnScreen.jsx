@@ -61,7 +61,7 @@ export default function LearnScreen() {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: 8 }}>
                   <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>{content.title}</h3>
-                  <span style={{ fontSize: 10, padding: '2px 6px', borderRadius: 4, background: accent, color: '#fff', fontWeight: 700, textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: 10, padding: '2px 6px', borderRadius: 4, background: accent, color: c.ink, fontWeight: 700, textTransform: 'uppercase' }}>
                     {t(difficultyLabels[f.difficulty]) || f.difficulty}
                   </span>
                 </div>

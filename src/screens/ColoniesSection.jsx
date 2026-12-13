@@ -148,7 +148,7 @@ export default function ColoniesSection({
                       {colony.notes}
                     </p>
                   )}
-                  <p className="mt-1 text-xs text-brown-mid/60">
+                  <p className="mt-1 text-xs text-brown-mid">
                     {t(s.insp_last_inspected)}: {lastInspectedLabel(record.lastInspected, t, s)}
                   </p>
                   {varroaMeasurement && (
@@ -158,7 +158,7 @@ export default function ColoniesSection({
                     </p>
                   )}
                   {colony.createdAt && (
-                    <p className="mt-0.5 text-xs text-brown-mid/40">
+                    <p className="mt-0.5 text-xs text-brown-mid">
                       {t(s.colonies_created_on)} {colony.createdAt}
                     </p>
                   )}

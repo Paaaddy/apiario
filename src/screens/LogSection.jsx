@@ -107,7 +107,7 @@ export default function LogSection({ log = [], onAddEntry, onDeleteEntry }) {
         <div className="flex flex-col gap-1">
           {grouped.map(({ monthKey, entries }) => (
             <div key={monthKey}>
-              <p className="text-xs uppercase tracking-widest text-brown-mid/60 font-medium mt-3 mb-2">
+              <p className="text-xs uppercase tracking-widest text-brown-mid font-medium mt-3 mb-2">
                 {formatMonthHeading(monthKey + '-01', locale)}
               </p>
               <div className="flex flex-col gap-2">
@@ -122,7 +122,7 @@ export default function LogSection({ log = [], onAddEntry, onDeleteEntry }) {
                       type="button"
                       onClick={() => onDeleteEntry?.(entry.id)}
                       aria-label={t(s.log_delete_entry)}
-                      className="absolute top-2.5 right-2.5 text-brown-mid/40 hover:text-brown-mid text-xs leading-none"
+                      className="absolute top-2.5 right-2.5 text-brown-mid hover:text-brown text-xs leading-none"
                     >
                       ×
                     </button>
@@ -136,7 +136,7 @@ export default function LogSection({ log = [], onAddEntry, onDeleteEntry }) {
                             {formatShortDate(entry.completedAt)}
                           </span>
                         </div>
-                        <p className="text-xs text-brown-mid/60 mt-0.5">{t(s.log_task_subtitle)}</p>
+                        <p className="text-xs text-brown-mid mt-0.5">{t(s.log_task_subtitle)}</p>
                       </>
                     ) : (
                       <div className="flex items-start justify-between pr-4">

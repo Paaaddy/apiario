@@ -15,8 +15,11 @@ import { strings as s } from '../i18n/strings'
   *     note: { de, en },
   *     mitigation: { de, en }
   *   }
+  *
+  * Theme C puts the note on two surfaces: the dark diagnosis screen (default)
+  * and the light glass task list (`onLightSurface`), where white text vanishes.
   */
-export default function RiskNote({ risk }) {
+export default function RiskNote({ risk, onLightSurface = false }) {
   const { t } = useLanguage()
   const { theme } = useTheme()
   if (!risk) return null
@@ -28,7 +31,7 @@ export default function RiskNote({ risk }) {
     container += isWarning 
       ? ' border-red-300 bg-red-50/50 text-ink' 
       : ' border-sage bg-sage/10 text-ink'
-  } else if (theme === 'c') {
+  } else if (theme === 'c' && !onLightSurface) {
     container += isWarning
       ? ' border-red-500 bg-red-500/10 text-white'
       : ' border-honey bg-honey/10 text-white'
