@@ -78,8 +78,11 @@ const BottomNav = memo(function BottomNav({ activeTab, onTabChange }) {
   )
 
   if (theme === 'c') {
+    // The pill floats on whatever the screen above paints: two tabs are dark
+    // in this theme, and a cream strip under them reads as a layout fault.
+    const surface = activeTab === 'diagnose' ? c.diagnoseBg : activeTab === 'learn' ? c.formBg : c.bg
     return (
-      <nav className="flex justify-center pb-5 pt-1">
+      <nav className="flex justify-center pb-5 pt-1" style={{ background: surface }}>
         <div style={{
           display: 'flex',
           padding: 6,
