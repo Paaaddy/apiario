@@ -71,6 +71,8 @@ export const strings = {
   // My Hive
   myhive_title:     { de: 'Mein Stock',                       en: 'My Hive'                       },
   myhive_subtitle:  { de: 'Dein Profil formt deine Empfehlungen', en: 'Your profile shapes your guidance' },
+  myhive_colony_count_one:   { de: '{n} Volk',   en: '{n} colony'   },
+  myhive_colony_count_other: { de: '{n} Völker', en: '{n} colonies' },
 
   // Colonies section (inside My Hive)
   colonies_title:              { de: 'Deine Völker',                              en: 'Your colonies'                         },
@@ -275,6 +277,8 @@ export const strings = {
   insp_date_label:            { de: 'Datum',                       en: 'Date'                     },
   insp_colony_label:          { de: 'Volk',                        en: 'Colony'                   },
 
+  insp_card_expand:           { de: 'aufklappen',                  en: 'expand'                   },
+  insp_card_collapse:         { de: 'zuklappen',                   en: 'collapse'                 },
   insp_queen_label:           { de: 'Königin',                     en: 'Queen'                    },
   insp_queen_seen:            { de: 'Gesehen',                     en: 'Seen'                     },
   insp_queen_eggs:            { de: 'Eier',                        en: 'Eggs'                     },

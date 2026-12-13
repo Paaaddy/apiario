@@ -66,7 +66,7 @@ describe('ColonyDetail', () => {
         onUpdateInspection={onUpdateInspection}
       />
     )
-    fireEvent.click(screen.getByLabelText(/2026-05-01/))
+    fireEvent.click(screen.getByRole('button', { name: /2026-05-01/ }))
     fireEvent.click(screen.getByText('Edit'))
     expect(screen.getByText('Edit inspection')).toBeInTheDocument()
     fireEvent.click(screen.getByText('Save'))
@@ -83,7 +83,7 @@ describe('ColonyDetail', () => {
         onDeleteInspection={onDeleteInspection}
       />
     )
-    fireEvent.click(screen.getByLabelText(/2026-05-01/))
+    fireEvent.click(screen.getByRole('button', { name: /2026-05-01/ }))
     fireEvent.click(screen.getByText('Delete'))
     expect(onDeleteInspection).toHaveBeenCalledWith('i1')
   })
