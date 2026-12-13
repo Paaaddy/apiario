@@ -38,12 +38,12 @@ export default function SeasonHeader({ theme, selectedDate, icon, label, week, r
           </div>
         </div>
         <div style={{ padding: '0 14px 8px', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <button type="button" onClick={onPrev} aria-label={t(s.week_previous)} style={{ width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(28,20,16,0.12)', color: c.ink, fontSize: 16, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>‹</button>
+          <button type="button" onClick={onPrev} aria-label={t(s.week_previous)} className="tap-target" style={{ width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(28,20,16,0.12)', color: c.ink, fontSize: 16, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>‹</button>
           <div style={{ flex: 1 }} />
           {!viewingToday && (
-            <button type="button" onClick={onToday} style={{ fontSize: 11, fontWeight: 600, color: c.accentDark, textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer' }}>{t(s.week_today)}</button>
+            <button type="button" onClick={onToday} className="tap-target" style={{ fontSize: 11, fontWeight: 600, color: c.accentDark, textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer' }}>{t(s.week_today)}</button>
           )}
-          <button type="button" onClick={onNext} aria-label={t(s.week_next)} style={{ width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(28,20,16,0.12)', color: c.ink, fontSize: 16, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>›</button>
+          <button type="button" onClick={onNext} aria-label={t(s.week_next)} className="tap-target" style={{ width: 34, height: 34, borderRadius: '50%', background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(28,20,16,0.12)', color: c.ink, fontSize: 16, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>›</button>
         </div>
       </>
     )
@@ -68,11 +68,11 @@ export default function SeasonHeader({ theme, selectedDate, icon, label, week, r
         {taskCount} {t(s.season_tasks_noun)}
       </p>
       <div style={{ marginTop: 12, padding: '8px 0', borderTop: `1px solid ${c.rule}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <button type="button" onClick={onPrev} aria-label={t(s.week_previous)} style={{ fontFamily: 'var(--theme-font-mono)', fontSize: 11, color: c.inkMid, letterSpacing: 1, background: 'none', border: 'none', cursor: 'pointer' }}>‹ {t(s.week_previous)}</button>
+        <button type="button" onClick={onPrev} aria-label={t(s.week_previous)} className="tap-target" style={{ fontFamily: 'var(--theme-font-mono)', fontSize: 11, color: c.inkMid, letterSpacing: 1, background: 'none', border: 'none', cursor: 'pointer' }}>‹ {t(s.week_previous)}</button>
         {!viewingToday && (
-          <button type="button" onClick={onToday} style={{ fontSize: 11, fontWeight: 600, color: c.accent, textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer' }}>{t(s.week_today)}</button>
+          <button type="button" onClick={onToday} className="tap-target" style={{ fontSize: 11, fontWeight: 600, color: c.accent, textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer' }}>{t(s.week_today)}</button>
         )}
-        <button type="button" onClick={onNext} aria-label={t(s.week_next)} style={{ fontFamily: 'var(--theme-font-mono)', fontSize: 11, color: c.inkMid, letterSpacing: 1, background: 'none', border: 'none', cursor: 'pointer' }}>{t(s.week_next)} ›</button>
+        <button type="button" onClick={onNext} aria-label={t(s.week_next)} className="tap-target" style={{ fontFamily: 'var(--theme-font-mono)', fontSize: 11, color: c.inkMid, letterSpacing: 1, background: 'none', border: 'none', cursor: 'pointer' }}>{t(s.week_next)} ›</button>
       </div>
     </div>
   )

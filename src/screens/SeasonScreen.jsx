@@ -296,7 +296,7 @@ export default function SeasonScreen({ profile, log, completedTaskIds, onToggleT
         </div>
         <div className="relative mt-4 flex items-center justify-between gap-2">
           <button type="button" onClick={goPreviousWeek} aria-label={t(s.week_previous)}
-            className="shrink-0 w-9 h-9 rounded-full bg-white/70 border border-honey-dark/30 text-brown text-lg font-bold flex items-center justify-center active:bg-white">
+            className="tap-target shrink-0 w-9 h-9 rounded-full bg-white/70 border border-honey-dark/30 text-brown text-lg font-bold flex items-center justify-center active:bg-white">
             ‹
           </button>
           <div className="flex-1 min-w-0 text-center">
@@ -304,7 +304,7 @@ export default function SeasonScreen({ profile, log, completedTaskIds, onToggleT
             <p className="text-[11px] text-brown-mid leading-tight">{rangeLabel}</p>
           </div>
           <button type="button" onClick={goNextWeek} aria-label={t(s.week_next)}
-            className="shrink-0 w-9 h-9 rounded-full bg-white/70 border border-honey-dark/30 text-brown text-lg font-bold flex items-center justify-center active:bg-white">
+            className="tap-target shrink-0 w-9 h-9 rounded-full bg-white/70 border border-honey-dark/30 text-brown text-lg font-bold flex items-center justify-center active:bg-white">
             ›
           </button>
         </div>

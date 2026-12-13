@@ -4,8 +4,9 @@ import { strings as s } from '../i18n/strings'
 // Colors come from the per-theme --theme-lang-* tokens in index.css, so the
 // switch paints its own opaque surface and keeps >= 4.5:1 on any header
 // behind it. The buttons have a real 44px minimum width: they sit side by
-// side, so an invisible hit-area extension would overlap its neighbour.
-const BASE = 'min-w-11 px-2.5 py-1 text-center transition-colors first:rounded-s-full last:rounded-e-full'
+// side, so a wider invisible hit area would overlap its neighbour. Height is
+// different: nothing sits above or below, so `tap-target` extends it to 44px.
+const BASE = 'tap-target min-w-11 px-2.5 py-1 text-center transition-colors first:rounded-s-full last:rounded-e-full'
 
 function style(active) {
   return active
