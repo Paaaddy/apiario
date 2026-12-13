@@ -13,6 +13,7 @@ npm run lint         # ESLint (all files)
 npm test             # run tests in watch mode (Vitest)
 npm run test:run     # run tests once (CI mode) — use THIS for verification, not watch mode
 npm run test:ui      # Vitest browser UI
+npm run test:a11y    # axe WCAG 2.1 AA audit of every tab in all three themes (Playwright, builds first)
 ```
 
 Run a single test file: `npx vitest run src/hooks/useProfile.test.js`
@@ -113,6 +114,9 @@ function wrap(ui) {
 ```
 
 Use `findByText` (not `getByText`) for post-interaction assertions to avoid React `act()` warnings.
+
+### Accessibility audit
+`e2e/a11y.e2e.js` opens the built app in Chromium and runs axe (WCAG 2.1 A and AA) on onboarding, every tab and every My Hive section, once per theme, with the Season tab repeated for each season and with a completed task. It exists because jsdom has no layout and cannot measure colour contrast. CI runs it in the `build` job after `verify`; it is not part of `verify` or the pre-commit hook. A new screen, theme or state with its own colours needs a case here. On a host without Playwright's Chromium build, set `PLAYWRIGHT_CHROMIUM_PATH` to a system Chromium. axe cannot judge text over gradients or images (the theme C hero), so those still need a look by eye.
 
 ## Deployment
 

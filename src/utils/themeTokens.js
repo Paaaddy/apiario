@@ -43,7 +43,7 @@ export const THEME_PALETTES = {
     bg: '#f4ecd8',
     ink: '#2b1d0e',
     inkMid: '#6b5838',
-    inkLight: '#98876b',
+    inkLight: '#75654a',
     accent: '#c98a1e',
     accentDark: '#a57018',
     rule: '#c8b890',
@@ -71,7 +71,7 @@ export const THEME_PALETTES = {
     tabActiveColor: '#2b1d0e',
     tabInactiveColor: '#6b5838',
     navActiveColor: '#2b1d0e',
-    navInactiveColor: '#98876b',
+    navInactiveColor: '#75654a',
     navHex: '#f5a623',
     varroa: {
       high: { fg: '#7a1f1f', bg: '#f6dcd4' },

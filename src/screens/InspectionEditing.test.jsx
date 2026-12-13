@@ -23,7 +23,7 @@ it.each([
   wrap(kind === 'list'
     ? <InspectionTab colonies={colonies} inspections={inspections} onUpdate={update} />
     : <ColonyDetail colonyRecord={buildColonyRecord(colonies[0], inspections)} colonies={colonies} onUpdateInspection={update} />)
-  fireEvent.click(screen.getByLabelText(/2026-05-01/))
+  fireEvent.click(screen.getByRole('button', { name: /2026-05-01/ }))
   fireEvent.click(screen.getByRole('button', { name: 'Edit', exact: true }))
   fireEvent.change(screen.getByLabelText('Colony'), { target: { value: 'b' } })
   fireEvent.click(screen.getByRole('button', { name: 'Save', exact: true }))

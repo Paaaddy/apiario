@@ -17,7 +17,7 @@
 
   --color-ink: #2b1d0e;
   --color-ink-mid: #6b5838;
-  --color-ink-light: #98876b;
+  --color-ink-light: #75654a;
 
   --color-sage: #6f7f56;
   --color-sage-bg: #dde2c7;
@@ -67,6 +67,21 @@
 }
 
 @layer utilities {
+  /* A control drawn smaller than a fingertip keeps its size and grows only
+     its hit area, to the 44px a thumb needs. */
+  .tap-target {
+    position: relative;
+  }
+  .tap-target::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+
   /* ── Theme A: Honeycomb (default) ─── */
   :root,
   [data-theme='a'] {
@@ -96,7 +111,7 @@
     --theme-header-bg: #f4ecd8;
     --theme-ink: #2b1d0e;
     --theme-ink-mid: #6b5838;
-    --theme-ink-light: #98876b;
+    --theme-ink-light: #75654a;
     --theme-accent: #c98a1e;
     --theme-accent-dark: #a57018;
     --theme-rule: #c8b890;

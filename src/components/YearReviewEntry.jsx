@@ -16,7 +16,6 @@ export default function YearReviewEntry({ onOpen }) {
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`${t(s.yearreview_title)}. ${t(s.yearreview_entry_hint)}`}
       className="mb-8 flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2"
       style={{
         background: surface,

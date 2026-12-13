@@ -6,6 +6,7 @@ import { themeColors } from '../utils/themeTokens'
 import VarroaBadge from './VarroaBadge'
 
 const QUEEN_EMOJI = { seen: '👑', eggs: '🥚', larvae: '🐛', not_seen: '❓' }
+const QUEEN_LABEL_KEYS = { seen: s.insp_queen_seen, eggs: s.insp_queen_eggs, larvae: s.insp_queen_larvae, not_seen: s.insp_queen_not_seen }
 
 function ScaleDots({ value }) {
   if (value == null) return null
@@ -42,8 +43,10 @@ export default function InspectionCard({ inspection, colonyName, onEdit, onDelet
   const border = c.cardBorder
 
   const queenEmoji = QUEEN_EMOJI[inspection.queenStatus] ?? '❓'
+  const queenLabelKey = QUEEN_LABEL_KEYS[inspection.queenStatus]
   const dateLabel = typeof inspection.date === 'string' && inspection.date ? inspection.date : t(s.insp_date_unknown)
 
+  const queenText = queenLabelKey ? `${t(s.insp_queen_label)}: ${t(queenLabelKey)}` : null
   return (
     <div style={{ background: bg, border: `1px solid ${border}`, borderRadius: 14, marginBottom: 10, overflow: 'hidden' }}>
       {/* compact summary row — tap to expand */}
@@ -52,32 +55,37 @@ export default function InspectionCard({ inspection, colonyName, onEdit, onDelet
         onClick={() => setExpanded((v) => !v)}
         style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}
         aria-expanded={expanded}
-        aria-label={`${dateLabel}${colonyName ? `, ${colonyName}` : ''} — ${expanded ? 'collapse' : 'expand'}`}
       >
-        <span style={{ fontSize: 20 }}>{queenEmoji}</span>
+        <span aria-hidden="true" style={{ fontSize: 20 }}>{queenEmoji}</span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: ink }}>{dateLabel}</p>
           {colonyName && (
             <p style={{ margin: '2px 0 0', fontSize: 12, color: inkMid }}>{colonyName}</p>
           )}
-          <div style={{ display: 'flex', gap: 10, marginTop: 4, flexWrap: 'wrap' }}>
+          {queenText && (
+            <p style={{ margin: '2px 0 0', fontSize: 12, color: inkMid }}>{queenText}</p>
+          )}
+          {/* Words, not emoji: three rows of dots mean nothing until each one is named. */}
+          <div style={{ display: 'flex', columnGap: 12, rowGap: 2, marginTop: 4, flexWrap: 'wrap' }}>
             {inspection.broodPattern != null && (
-              <span style={{ fontSize: 11, color: inkMid }}>
-                🍯 <ScaleDots value={inspection.broodPattern} />
+              <span style={{ fontSize: 11, color: inkMid, whiteSpace: 'nowrap' }}>
+                {t(s.insp_brood_label)} <ScaleDots value={inspection.broodPattern} />
               </span>
             )}
             {inspection.honeyStores != null && (
-              <span style={{ fontSize: 11, color: inkMid }}>
-                🏺 <ScaleDots value={inspection.honeyStores} />
+              <span style={{ fontSize: 11, color: inkMid, whiteSpace: 'nowrap' }}>
+                {t(s.insp_honeystores_label)} <ScaleDots value={inspection.honeyStores} />
               </span>
             )}
             {inspection.population != null && (
-              <span style={{ fontSize: 11, color: inkMid }}>
-                🐝 <ScaleDots value={inspection.population} />
+              <span style={{ fontSize: 11, color: inkMid, whiteSpace: 'nowrap' }}>
+                {t(s.insp_population_label)} <ScaleDots value={inspection.population} />
               </span>
             )}
           </div>
         </div>
+        {/* No aria-label: the name is the words on the button, plus what a press does. */}
+        <span className="sr-only"> — {t(expanded ? s.insp_card_collapse : s.insp_card_expand)}</span>
         <span aria-hidden="true" style={{ color: inkMid, fontSize: 14, flexShrink: 0 }}>{expanded ? '▲' : '▼'}</span>
       </button>
 

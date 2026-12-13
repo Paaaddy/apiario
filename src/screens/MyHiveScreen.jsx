@@ -170,7 +170,7 @@ export default function MyHiveScreen({
               🐝 <span style={{ fontStyle: 'italic', fontWeight: 400 }}>{t(s.myhive_title)}.</span>
             </h1>
             <p style={{ margin: '8px 0 0', fontSize: 13, color: c.inkMid }}>
-              {colonyCount} {t(s.colonies_title).toLowerCase()} · {t(s.myhive_subtitle)}
+              {t(colonyCount === 1 ? s.myhive_colony_count_one : s.myhive_colony_count_other).replace('{n}', String(colonyCount))} · {t(s.myhive_subtitle)}
             </p>
           </div>
           <div style={{ padding: '0 22px' }}>

@@ -53,7 +53,7 @@ describe('themeTokens', () => {
       bg: '#f4ecd8',
       ink: '#2b1d0e',
       inkMid: '#6b5838',
-      inkLight: '#98876b',
+      inkLight: '#75654a',
       accent: '#c98a1e',
       accentDark: '#a57018',
       rule: '#c8b890',

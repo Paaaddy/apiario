@@ -148,7 +148,7 @@ export default function ColoniesSection({
                       {colony.notes}
                     </p>
                   )}
-                  <p className="mt-1 text-xs text-brown-mid/60">
+                  <p className="mt-1 text-xs text-brown-mid">
                     {t(s.insp_last_inspected)}: {lastInspectedLabel(record.lastInspected, t, s)}
                   </p>
                   {varroaMeasurement && (
@@ -158,7 +158,7 @@ export default function ColoniesSection({
                     </p>
                   )}
                   {colony.createdAt && (
-                    <p className="mt-0.5 text-xs text-brown-mid/40">
+                    <p className="mt-0.5 text-xs text-brown-mid">
                       {t(s.colonies_created_on)} {colony.createdAt}
                     </p>
                   )}
@@ -171,18 +171,19 @@ export default function ColoniesSection({
                          e.stopPropagation()
                          setInspectColonyId(colony.id)
                        }}
-                       className="text-xs font-semibold text-honey bg-brown rounded-lg px-2 py-1"
+                       className="text-xs font-semibold text-honey bg-brown rounded-lg px-3 min-h-11"
                      >
                        {t(s.insp_add_button)}
                      </button>
                    )}
+                   <div className="flex items-center -mr-2">
                    <button
                      type="button"
                      onClick={(e) => {
                        e.stopPropagation()
                        beginEdit(colony)
                      }}
-                     className="text-xs text-brown-mid underline"
+                     className="text-xs text-brown-mid underline min-h-11 px-2"
                    >
                      {t(s.colonies_edit)}
                    </button>
@@ -192,10 +193,11 @@ export default function ColoniesSection({
                        e.stopPropagation()
                        handleRemove(record)
                      }}
-                     className="text-xs text-red-600 underline"
+                     className="text-xs text-red-700 underline min-h-11 px-2"
                    >
                      {t(s.colonies_delete)}
                    </button>
+                   </div>
                 </div>
               </div>
             </li>

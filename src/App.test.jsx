@@ -109,7 +109,7 @@ describe('Next action destinations', () => {
     fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-04-20' } })
     fireEvent.click(screen.getByRole('button', { name: /👑 Seen/ }))
     fireEvent.click(screen.getByRole('button', { name: 'Save', exact: true }))
-    expect(await screen.findByRole('button', { name: /2026-04-20 — expand/ })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: /2026-04-20.* — expand/ })).toBeInTheDocument()
     const saved = JSON.parse(localStorage.getItem('apiario-inspections'))
     expect(saved.schemaVersion).toBe(1)
     expect(saved.records).toHaveLength(3)
@@ -129,7 +129,7 @@ describe('Next action destinations', () => {
     document.startViewTransition = (update) => { if (!pending) pending = update; else update() }
     fireEvent.click(action)
     navigate(/^Inspect$/)
-    fireEvent.click(await screen.findByRole('button', { name: /2026-04-13 — expand/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /2026-04-13.* — expand/ }))
     if (change === 'removed') {
       vi.spyOn(window, 'confirm').mockReturnValue(true)
       fireEvent.click(screen.getByRole('button', { name: 'Delete', exact: true }))

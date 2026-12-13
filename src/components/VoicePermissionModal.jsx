@@ -28,7 +28,7 @@ export default function VoicePermissionModal({ onRetry, onDismiss }) {
           </div>
           <button
             onClick={onDismiss}
-            className="text-brown-mid/70 text-sm"
+            className="text-brown-mid text-sm"
             aria-label={t(s.voice_perm_dismiss)}
           >
             ✕
@@ -38,7 +38,7 @@ export default function VoicePermissionModal({ onRetry, onDismiss }) {
         <p className="text-sm text-brown-mid mt-4 leading-relaxed">
           {t(s.voice_perm_body)}
         </p>
-        <p className="text-xs text-brown-mid/80 mt-3 leading-relaxed">
+        <p className="text-xs text-brown-mid mt-3 leading-relaxed">
           {t(s.voice_perm_howto)}
         </p>
 

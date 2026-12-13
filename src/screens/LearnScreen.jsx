@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { useLanguage } from '../hooks/useLanguage'
 import { useTheme } from '../hooks/useTheme'
 import { strings as s } from '../i18n/strings'
+import LanguageToggle from '../components/LanguageToggle'
 import { themeColors } from '../utils/themeTokens'
 import knowledge from '../data/knowledge.json'
 
@@ -37,9 +38,12 @@ export default function LearnScreen() {
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', background: bg, color: ink, position: 'relative' }}>
       <div style={{ padding: '20px 16px', borderBottom: `1px solid ${border}`, position: 'sticky', top: 0, background: bg, zIndex: 1 }}>
-        <h1 style={{ margin: '0 0 16px', fontSize: 24, fontWeight: 700, fontFamily: 'var(--theme-font-head)' }}>
-          {t(s.nav_learn)}
-        </h1>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, margin: '0 0 16px' }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 700, fontFamily: 'var(--theme-font-head)' }}>
+            {t(s.nav_learn)}
+          </h1>
+          <LanguageToggle />
+        </div>
         <input 
           type="text" 
           placeholder={t(s.learn_search)}
@@ -61,7 +65,7 @@ export default function LearnScreen() {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: 8 }}>
                   <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>{content.title}</h3>
-                  <span style={{ fontSize: 10, padding: '2px 6px', borderRadius: 4, background: accent, color: '#fff', fontWeight: 700, textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: 10, padding: '2px 6px', borderRadius: 4, background: accent, color: c.ink, fontWeight: 700, textTransform: 'uppercase' }}>
                     {t(difficultyLabels[f.difficulty]) || f.difficulty}
                   </span>
                 </div>
