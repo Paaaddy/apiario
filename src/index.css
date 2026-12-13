@@ -67,6 +67,21 @@
 }
 
 @layer utilities {
+  /* A control drawn smaller than a fingertip keeps its size and grows only
+     its hit area, to the 44px a thumb needs. */
+  .tap-target {
+    position: relative;
+  }
+  .tap-target::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+
   /* ── Theme A: Honeycomb (default) ─── */
   :root,
   [data-theme='a'] {

@@ -30,6 +30,7 @@ const TaskCard = memo(function TaskCard({ task, isChecked = false, checkedDate =
         <div style={{ width: 22, flexShrink: 0, paddingTop: 4 }}>
           {onToggle ? (
             <button
+              className="tap-target"
               onClick={onToggle}
               aria-label={isChecked ? t(s.task_uncheck) : t(s.task_check)}
               style={{
@@ -80,6 +81,7 @@ const TaskCard = memo(function TaskCard({ task, isChecked = false, checkedDate =
       <div style={{ padding: '12px 12px', borderBottom: '1px solid rgba(28,20,16,0.07)', display: 'flex', gap: 12, alignItems: 'flex-start' }}>
         {onToggle ? (
           <button
+            className="tap-target"
             onClick={onToggle}
             aria-label={isChecked ? t(s.task_uncheck) : t(s.task_check)}
             style={{ marginTop: 2, flexShrink: 0, width: 22, height: 22, borderRadius: '50%', background: isChecked ? c.done : 'transparent', border: isChecked ? 'none' : '1.5px solid rgba(107,88,67,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}
@@ -118,7 +120,7 @@ const TaskCard = memo(function TaskCard({ task, isChecked = false, checkedDate =
           <button
             onClick={onToggle}
             aria-label={isChecked ? t(s.task_uncheck) : t(s.task_check)}
-            className={`mt-0.5 shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
+            className={`tap-target mt-0.5 shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
               isChecked ? 'bg-green-400 border-green-400 text-white' : 'border-gray-300'
             }`}
           >
