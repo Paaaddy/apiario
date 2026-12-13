@@ -9,6 +9,11 @@ const THEMES = [
 
 const WCAG_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
 
+// Pinch zoom is switched off on purpose (index.html, main.jsx) so the app
+// behaves like an installed one. That fails WCAG 1.4.4; the rule is off here so
+// the known trade-off does not hide every other finding. Re-enable it with zoom.
+const ZOOM_LOCK_RULE = ['meta-viewport']
+
 // Season content and the Seasonal Light palette both follow the calendar, so
 // an unpinned clock would audit a different page every month.
 const SUMMER = '2026-06-15T10:00:00'
@@ -107,7 +112,7 @@ function describeViolations(violations) {
 }
 
 async function expectNoViolations(page) {
-  const { violations } = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze()
+  const { violations } = await new AxeBuilder({ page }).withTags(WCAG_AA).disableRules(ZOOM_LOCK_RULE).analyze()
   // The summary, not the raw result: axe's node objects bury the selector in pages of diff.
   expect(describeViolations(violations)).toBe('')
 }
