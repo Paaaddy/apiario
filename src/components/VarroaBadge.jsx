@@ -42,8 +42,10 @@ export default function VarroaBadge({ value, date }) {
         alignItems: 'baseline',
         flexWrap: 'wrap',
         gap: 6,
-        padding: '2px 8px',
-        borderRadius: 999,
+        padding: '4px 10px',
+        // Not a full pill: the hint wraps to a second line on a phone, and
+        // a 999px radius pushes that text into the curve.
+        borderRadius: 10,
         border: `1px solid ${colors.fg}`,
         background: colors.bg,
         color: colors.fg,
