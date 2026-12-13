@@ -284,7 +284,7 @@ Research compiled for the Apiario "learn" feature (offline-first PWA for beginne
 
 ## 11. October 2026 content-expansion research (F27–F31)
 
-Backing research for the 2026-10 content expansion (`docs/research/content-expansion-2026-10.md`).
+Backing research for the October 2026 content expansion, which doubled the bundled tasks, facts and diagnosis nodes.
 
 ### F27 — Oxalic acid dribble dose per seam **[resolves old flag (2)]**
 - **summary:** The standard oxalic dribble dose is expressed **per seam of bees**, not as a fixed per-colony volume. The old "35 ml per colony" figure in the app is not how the dose is defined in the literature and has been replaced.
