@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.1](https://github.com/Paaaddy/apiario/compare/v2.11.0...v2.11.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* keep the deliberate pinch-zoom lock, skip its axe rule ([408250e](https://github.com/Paaaddy/apiario/commit/408250eba618845e442ad5bb0720f78ed140341f))
+
 ## [2.11.0](https://github.com/Paaaddy/apiario/compare/v2.10.1...v2.11.0) (2026-12-04)
 
 
