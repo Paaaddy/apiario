@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.11.2](https://github.com/Paaaddy/apiario/compare/v2.11.1...v2.11.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** bump @fontsource-variable/fraunces from 5.3.0 to 5.3.1 ([#244](https://github.com/Paaaddy/apiario/issues/244)) ([150843a](https://github.com/Paaaddy/apiario/commit/150843ad2077ac819036edc21cbe8484f30d037d))
+* **deps:** bump @fontsource-variable/inter from 5.3.0 to 5.3.2 ([#242](https://github.com/Paaaddy/apiario/issues/242)) ([f437fdf](https://github.com/Paaaddy/apiario/commit/f437fdf0a56005cdfcaabb7c0508fe5a9d978436))
+* **deps:** bump @fontsource-variable/jetbrains-mono from 5.3.0 to 5.3.1 ([#243](https://github.com/Paaaddy/apiario/issues/243)) ([23bca23](https://github.com/Paaaddy/apiario/commit/23bca238e8de90dc5e790fd8f6cec9b228486aa8))
+* **deps:** bump @fontsource-variable/playfair-display ([#241](https://github.com/Paaaddy/apiario/issues/241)) ([908e405](https://github.com/Paaaddy/apiario/commit/908e405886016c251aee605fd50b807e4c910337))
+
 ## [2.11.1](https://github.com/Paaaddy/apiario/compare/v2.11.0...v2.11.1) (2026-12-13)
 
 
