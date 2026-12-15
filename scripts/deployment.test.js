@@ -8,6 +8,14 @@ import { tmpdir } from 'node:os'
 const workflow = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8')
 const automerge = readFileSync(new URL('../.github/workflows/dependabot-automerge.yml', import.meta.url), 'utf8')
 
+function mergeScript() {
+  const match = automerge.match(/- name: Auto-merge development[\s\S]*?run: \|\n([\s\S]*?)\n\n/)
+  expect(match).not.toBeNull()
+  // Actions expands ${{ }} before bash sees the script.
+  return match[1].split('\n').map(line => line.replace(/^          /, '')).join('\n')
+    .replace(/\$\{\{[^}]*\}\}/g, 'expression')
+}
+
 it('lets Vite resolve font preloads for either hosting base', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
   expect(html).not.toContain('/apiario/assets/')
@@ -91,12 +99,39 @@ it('merges with a narrowly scoped GitHub App token and no personal access token'
   expect(mergeStep).toContain('GH_TOKEN: ${{ steps.app-token.outputs.token }}')
 })
 
+// The App's private key can merge PRs, so only this job reads it: the secrets
+// live in an environment whose deployment branch policy is master only.
+it('reads the auto-merge App secrets from the master-only automerge environment', () => {
+  const job = automerge.slice(automerge.indexOf('\n  automerge:'))
+  expect(job).toMatch(/\n    environment: automerge\n/)
+})
+
+// A sibling bump that merges first can leave this PR conflicting. Dependabot
+// rebases it and a later run merges it, so that refusal is a notice, not a red
+// run. Every other refusal, a moved head or a protection block included, fails.
+it.each([
+  ['GraphQL: Pull Request has merge conflicts (mergePullRequest)', 0, '::notice::'],
+  ['GraphQL: Pull Request is not mergeable (mergePullRequest)', 1, '::error::'],
+  ['GraphQL: Head branch was modified. Review and try the merge again. (mergePullRequest)', 1, '::error::'],
+  ['GraphQL: Resource not accessible by integration (mergePullRequest)', 1, '::error::'],
+])('classifies the merge refusal "%s"', (refusal, status, annotation) => {
+  const root = mkdtempSync(join(tmpdir(), 'apiario-merge-'))
+  try {
+    writeFileSync(join(root, 'gh'), '#!/bin/sh\necho "$MERGE_REFUSAL" >&2\nexit 1\n', { mode: 0o700 })
+    const result = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', mergeScript()], {
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${root}:${process.env.PATH}`, MERGE_REFUSAL: refusal, GH_TOKEN: 'token', PR_NUMBER: '123', REPO: 'Paaaddy/apiario', CI_HEAD_SHA: 'abc123' },
+    })
+    expect(result.status, result.stderr).toBe(status)
+    expect(result.stdout).toContain(annotation)
+    expect(result.stdout).toContain(refusal)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
 it('names the missing credential instead of attempting an unauthenticated auto-merge', () => {
-  const match = automerge.match(/- name: Auto-merge development[\s\S]*?run: \|\n([\s\S]*?)\n\n/)
-  expect(match).not.toBeNull()
-  // Actions expands ${{ }} before bash sees the script.
-  const script = match[1].split('\n').map(line => line.replace(/^          /, '')).join('\n')
-    .replace(/\$\{\{[^}]*\}\}/g, 'expression')
+  const script = mergeScript()
   const root = mkdtempSync(join(tmpdir(), 'apiario-merge-'))
   try {
     const calls = join(root, 'calls')

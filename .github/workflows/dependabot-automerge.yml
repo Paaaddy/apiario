@@ -20,6 +20,11 @@ jobs:
   automerge:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # The App's private key can merge PRs, so its two secrets live in this
+    # environment, whose deployment branch policy allows master only, instead
+    # of as repository secrets every workflow can read. workflow_run jobs run
+    # on the default branch, so this job passes the policy.
+    environment: automerge
     # `pull_requests` is populated for same-repo branches, which is what
     # Dependabot uses. Fork PRs come through with an empty array and are
     # deliberately not handled here.
@@ -178,7 +183,23 @@ jobs:
             exit 1
           fi
           echo "Merging PR #${PR_NUMBER} (${{ steps.meta.outputs.update-type }}, development only)."
-          gh pr merge "$PR_NUMBER" --repo "$REPO" --squash --delete-branch --match-head-commit "$CI_HEAD_SHA"
+          if merge_output=$(gh pr merge "$PR_NUMBER" --repo "$REPO" --squash --delete-branch --match-head-commit "$CI_HEAD_SHA" 2>&1); then
+            printf '%s\n' "$merge_output"
+            exit 0
+          fi
+          printf '%s\n' "$merge_output"
+          # A sibling bump that merged first can leave this PR conflicting
+          # (seen in run 46541053362). Dependabot rebases it and a later run
+          # merges it, so that is not a failure. Any other refusal, a moved
+          # head or a branch-protection block included, still fails the run.
+          case "$merge_output" in
+            *"Pull Request has merge conflicts"*)
+              echo "::notice::PR #${PR_NUMBER} has merge conflicts. Dependabot will rebase it and a later run will merge it."
+              exit 0
+              ;;
+          esac
+          echo "::error::Auto-merge of PR #${PR_NUMBER} failed."
+          exit 1
 
       - name: Leave production and major updates for review
         if: >-
