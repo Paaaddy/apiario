@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.3](https://github.com/Paaaddy/apiario/compare/v2.11.2...v2.11.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump @fontsource-variable/fraunces from 5.3.1 to 5.3.2 ([#251](https://github.com/Paaaddy/apiario/issues/251)) ([09b9dc1](https://github.com/Paaaddy/apiario/commit/09b9dc142e64a6c419ebd41f547efdebd48acfb4))
+
 ## [2.11.2](https://github.com/Paaaddy/apiario/compare/v2.11.1...v2.11.2) (2026-12-15)
 
 
